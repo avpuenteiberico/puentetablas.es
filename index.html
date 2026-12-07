@@ -3,60 +3,82 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Asociación de Vecinos Puente Ibérico (Puente Tablas, Jaén). Web en preparación.">
-<meta property="og:title" content="AA.VV. Puente Ibérico · Puente Tablas">
-<meta property="og:description" content="Asociación de Vecinos Puente Ibérico (Puente Tablas, Jaén). Web en preparación.">
-<meta property="og:image" content="https://puentetablas.es/halloween/img/compartir.jpg">
+<meta name="description" content="Navidad en Puente Tablas: domingo 20 de diciembre en el Campo de Fútbol. Barra, Papá Noel, DJ, hinchable, zambomba con Tcanté y espectáculo de luces. Entrada libre. AA.VV. Puente Ibérico.">
+<meta property="og:title" content="Navidad en Puente Tablas · Domingo 20 de diciembre">
+<meta property="og:description" content="Navidad en Puente Tablas: domingo 20 de diciembre en el Campo de Fútbol. Barra, Papá Noel, DJ, hinchable, zambomba con Tcanté y espectáculo de luces. Entrada libre. AA.VV. Puente Ibérico.">
+<meta property="og:image" content="https://puentetablas.es/navidad/img/compartir.jpg">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="twitter:card" content="summary_large_image">
-<title>AA.VV. Puente Ibérico · Puente Tablas</title>
+<title>Navidad en Puente Tablas · AA.VV. Puente Ibérico</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Creepster&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=IM+Fell+English+SC&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap">
 <style>
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0}
 img{max-width:100%}
 [hidden]{display:none!important}
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-/* Portada provisional del dominio: aviso de web en preparación y acceso destacado a Halloween. */
+/* Portada del dominio: Navidad 2026 en primer plano; Halloween 2026 queda como evento pasado. */
 :root {
-  --noche: #0d0a0c;
-  --noche-2: #19110f;
-  --tinta: #efe6da;
-  --tenue: #b8a999;
-  --sangre: #d4202a;
-  --farol: #e0872f;
-  --raya: rgba(224, 135, 47, .42);
-  --f-display: "Creepster", Impact, "Arial Black", fantasy;
-  --f-texto: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-  --f-rotulo: "IM Fell English SC", Georgia, serif;
+  --noche: #0e1a33;
+  --noche-2: #16264a;
+  --tinta: #f6f1e7;
+  --tenue: #b7c2d8;
+  --rojo: #e2332f;
+  --oro: #f7c531;
+  --raya: rgba(247, 197, 49, .35);
+  --f-texto: "Fredoka", "Trebuchet MS", system-ui, sans-serif;
   color-scheme: dark;
 }
 html, body { min-height: 100%; }
-body { background: var(--noche); color: var(--tinta); font-family: var(--f-texto); font-size: 19px; line-height: 1.45; }
-a { color: var(--farol); }
-:focus-visible { outline: 3px solid var(--farol); outline-offset: 3px; }
-main { max-width: 760px; margin-inline: auto; padding-block: 48px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 36px; }
-.cabecera { display: grid; justify-items: center; text-align: center; gap: 14px; }
-.logo { width: 150px; max-width: 60%; height: auto; }
-.rotulo { font-family: var(--f-rotulo); color: var(--farol); letter-spacing: .08em; font-size: 1.05rem; margin: 0; }
-h1 { font-family: var(--f-rotulo); font-weight: 400; font-size: clamp(2rem, 7vw, 2.9rem); line-height: 1.1; margin: 0; text-wrap: balance; }
-.obras { max-width: 46ch; margin: 0; color: var(--tinta); font-size: 1.2rem; }
-.halloween { display: grid; grid-template-columns: minmax(0, 1fr); border: 1px solid var(--raya); border-radius: 6px; overflow: hidden; background: var(--noche-2); text-decoration: none; color: var(--tinta); }
-.halloween img { display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 1447 / 393; object-fit: cover; }
-.halloween div { padding: 18px 22px 22px; display: grid; gap: 8px; }
-.halloween .titulo { font-family: var(--f-display); color: var(--sangre); font-size: clamp(2.4rem, 10vw, 3.4rem); line-height: .95; margin: 0; font-weight: 400; }
-.halloween p { margin: 0; }
-.halloween .boton { justify-self: start; margin-top: 6px; background: var(--sangre); color: var(--tinta); font-family: var(--f-rotulo); border-radius: 999px; padding: 11px 22px; font-size: 1.1rem; }
-.halloween:hover .boton { filter: brightness(1.12); }
+body { background: var(--noche); background-image: radial-gradient(1200px 500px at 50% -120px, #22386a 0%, transparent 70%); color: var(--tinta); font-family: var(--f-texto); font-size: 18px; line-height: 1.5; }
+a { color: var(--oro); }
+:focus-visible { outline: 3px solid var(--oro); outline-offset: 3px; }
+main { max-width: 760px; margin-inline: auto; padding-block: 40px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 40px; }
+h1, h2 { font-weight: 700; margin: 0; line-height: 1.1; text-wrap: balance; }
+h2 { font-size: 1.6rem; color: var(--oro); }
+p { margin: 0; }
+
+.cabecera { display: grid; justify-items: center; text-align: center; gap: 12px; }
+.logo { width: 120px; max-width: 45%; height: auto; }
+.rotulo { color: var(--tenue); letter-spacing: .06em; font-size: .95rem; text-transform: uppercase; font-weight: 500; }
+h1 { font-size: clamp(2.3rem, 9vw, 3.6rem); }
+h1 span { color: var(--rojo); }
+.fecha { display: inline-block; background: var(--rojo); color: #fff; font-weight: 700; font-size: 1.3rem; padding: 6px 20px; border-radius: 999px; }
+.lugar a { color: var(--tinta); text-decoration-color: var(--oro); text-underline-offset: 4px; font-weight: 500; }
+.gratis { color: var(--oro); font-weight: 600; }
+
+.programa { display: grid; gap: 16px; }
+.programa ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.programa li { display: grid; grid-template-columns: 9.2rem minmax(0, 1fr); gap: 14px; align-items: baseline; background: var(--noche-2); border: 1px solid var(--raya); border-radius: 10px; padding: 12px 16px; }
+.programa b { color: var(--oro); font-weight: 700; }
+.programa li.luces { border-color: var(--oro); }
+.aviso { color: var(--tenue); font-size: 1rem; }
+
+.juego { display: grid; border: 2px solid var(--oro); border-radius: 12px; overflow: hidden; background: var(--noche-2); text-decoration: none; color: var(--tinta); }
+.juego img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; }
+.juego div { padding: 18px 20px 22px; display: grid; gap: 8px; }
+.juego .titulo { font-size: 1.7rem; font-weight: 700; color: var(--oro); }
+.boton { justify-self: start; margin-top: 6px; background: var(--rojo); color: #fff; font-weight: 600; border-radius: 999px; padding: 11px 24px; font-size: 1.1rem; }
+.juego:hover .boton { filter: brightness(1.12); }
+
+.cartel { display: grid; gap: 14px; justify-items: center; text-align: center; }
+.cartel a { display: block; width: 100%; max-width: 480px; }
+.cartel img { display: block; width: 100%; height: auto; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
+
+.pasado { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; justify-content: center; text-align: center; color: var(--tenue); border-top: 1px solid var(--raya); padding-top: 24px; font-size: 1rem; }
+
 .pie { text-align: center; color: var(--tenue); display: grid; gap: 12px; justify-items: center; }
-.pie p { margin: 0; }
 .redes { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-.redes a { font-family: var(--f-rotulo); color: var(--tinta); text-decoration: none; border: 1px solid var(--raya); border-radius: 999px; padding: 8px 18px; }
-.redes a:hover { border-color: var(--farol); color: var(--farol); }
+.redes a { color: var(--tinta); text-decoration: none; border: 1px solid var(--raya); border-radius: 999px; padding: 8px 18px; }
+.redes a:hover { border-color: var(--oro); color: var(--oro); }
+
+@media (max-width: 440px) {
+  .programa li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}
 </style>
 
 </head>
@@ -65,19 +87,39 @@ h1 { font-family: var(--f-rotulo); font-weight: 400; font-size: clamp(2rem, 7vw,
   <header class="cabecera">
     <img class="logo" src="img/logo-claro.png" width="479" height="291" alt="Logotipo de la AA.VV. Puente Ibérico">
     <p class="rotulo">Asociación de Vecinos Puente Ibérico</p>
-    <h1>Estamos preparando la web de Puente Tablas</h1>
-    <p class="obras">Muy pronto tendrás aquí las noticias, actividades y propuestas de la asociación para el barrio. Mientras tanto, te esperamos en Halloween.</p>
+    <h1>Navidad en <span>Puente Tablas</span></h1>
+    <p class="fecha">Domingo 20 de diciembre</p>
+    <p class="lugar">📍 <a href="https://www.google.com/maps/search/?api=1&amp;query=37.80087669389174%2C-3.747927235392004" target="_blank" rel="noopener">Campo de Fútbol de Puente Tablas</a></p>
+    <p class="gratis">Entrada libre y gratuita</p>
   </header>
 
-  <a class="halloween" href="halloween/">
-    <img src="halloween/img/hospital.jpg" width="1447" height="393" alt="Ilustración de un viejo hospital abandonado bajo la luna llena">
+  <section class="programa" aria-labelledby="t-programa">
+    <h2 id="t-programa">Programa</h2>
+    <ol>
+      <li><b>12:30 h</b><span>Apertura de la barra con precios populares y Papá Noel en su casa, con photocall</span></li>
+      <li><b>15:00 a 17:00 h</b><span>Tardeo con DJ</span></li>
+      <li><b>16:00 a 18:00 h</b><span>Hinchable para los más peques</span></li>
+      <li><b>Desde las 17:30 h</b><span>Zambomba con cantantes en directo del grupo Tcanté. ¡Trae tus instrumentos y únete a la fiesta!</span></li>
+      <li class="luces"><b>Al anochecer</b><span>✨ Espectáculo de luces con música</span></li>
+    </ol>
+    <p class="aviso">Ven bien abrigado, que en el campo hace frío en cuanto se va el sol.</p>
+  </section>
+
+  <a class="juego" href="navidad/juego/">
+    <img src="navidad/img/compartir.jpg" width="1200" height="630" alt="Los elfos del Puente: puzle navideño de cubitos de colores con la Casa de Papá Noel">
     <div>
-      <p class="rotulo">Halloween en Puente Tablas · Sábado 31 de octubre</p>
-      <p class="titulo">Hospital 1880</p>
-      <p>Truco o trato, Pasaje del Terror, concurso de disfraces, castillos hinchables, música, barra y buñuelos en el Campo de Fútbol. Y un minijuego para escapar del hospital antes del día 31.</p>
-      <span class="boton">Ver Halloween 2026</span>
+      <p class="titulo">Los elfos del Puente</p>
+      <p>Un puzle navideño para todas las edades. Los peques que pasen el dibujo 4 tienen premio en la Casa de Papá Noel el día de la fiesta.</p>
+      <span class="boton">Jugar ahora</span>
     </div>
   </a>
+
+  <section class="cartel" aria-labelledby="t-cartel">
+    <h2 id="t-cartel">El cartel</h2>
+    <a href="navidad/img/cartel.jpg"><img src="navidad/img/cartel.jpg" width="636" height="954" loading="lazy" alt="Cartel de Navidad en Puente Tablas, domingo 20 de diciembre en el Campo de Fútbol: a las 12:30 h apertura de barra y Papá Noel en su casa con photocall; de 15:00 a 17:00 h tardeo con DJ; de 16:00 a 18:00 h hinchable para los más peques; desde las 17:30 h zambomba con el grupo Tcanté. Entrada libre y gratuita."></a>
+  </section>
+
+  <p class="pasado">🎃 <span>Halloween 2026 · Hospital 1880</span> <a href="halloween/">Ver la web de Halloween</a></p>
 
   <footer class="pie">
     <p>Síguenos para no perderte nada</p>

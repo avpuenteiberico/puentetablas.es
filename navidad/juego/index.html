@@ -1,0 +1,1376 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Los elfos del Puente: puzle de Navidad de Puente Tablas. Pasa el dibujo 4 y gana un premio en la Casa de Papá Noel el domingo 20 de diciembre.">
+<meta property="og:title" content="Los elfos del Puente · Navidad en Puente Tablas">
+<meta property="og:description" content="Los elfos del Puente: puzle de Navidad de Puente Tablas. Pasa el dibujo 4 y gana un premio en la Casa de Papá Noel el domingo 20 de diciembre.">
+<meta property="og:image" content="https://puentetablas.es/navidad/img/compartir.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="twitter:card" content="summary_large_image">
+<title>Los elfos del Puente</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Fredoka:wght@400;600;700&display=swap">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+/* Puzle de Navidad: arriba un dibujo de cubitos dentro de un marco; abajo la Casa de Papá Noel de la que salen los elfos.
+   Todo el arte es pixel art original dibujado en el propio juego. Estética única: noche de invierno. */
+:root {
+  --noche: #0e1a33;
+  --noche-2: #172a4d;
+  --tinta: #f6f1e7;
+  --tenue: #b7c2d8;
+  --rojo: #e2332f;
+  --oro: #f7c531;
+  --verde: #2f9e44;
+  --papel: #fbf3df;
+  --papel-tinta: #2b2140;
+  --raya: rgba(247, 197, 49, .45);
+  --f-pixel: "Pixelify Sans", "Courier New", monospace;
+  --f-texto: "Fredoka", "Trebuchet MS", Arial, sans-serif;
+  color-scheme: dark;
+}
+html, body { height: 100%; }
+body { background: var(--noche); color: var(--tinta); font-family: var(--f-texto); font-size: 18px; overflow: hidden;
+  background-image: radial-gradient(1.5px 1.5px at 12% 18%, rgba(255,255,255,.55) 50%, transparent 52%), radial-gradient(1.5px 1.5px at 72% 9%, rgba(255,255,255,.45) 50%, transparent 52%),
+    radial-gradient(2px 2px at 44% 32%, rgba(255,255,255,.35) 50%, transparent 52%), radial-gradient(1.5px 1.5px at 88% 41%, rgba(255,255,255,.45) 50%, transparent 52%),
+    radial-gradient(2px 2px at 27% 63%, rgba(255,255,255,.3) 50%, transparent 52%), radial-gradient(1.5px 1.5px at 63% 78%, rgba(255,255,255,.35) 50%, transparent 52%),
+    linear-gradient(#0b1530, #14254a); }
+#app { height: 100%; display: flex; flex-direction: column; padding-left: max(12px, env(safe-area-inset-left, 0px)); padding-right: max(12px, env(safe-area-inset-right, 0px)); padding-block: 8px; box-sizing: border-box; }
+.pantalla { flex: 1; min-height: 0; }
+button, .boton { font: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--oro); outline-offset: 3px; }
+
+/* ---------- Inicio y final ---------- */
+#inicio, #fin { overflow-y: auto; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; padding-block: 22px; }
+.antetitulo { font-family: var(--f-pixel); color: var(--oro); letter-spacing: .06em; font-size: 1.1rem; margin: 0; }
+.titulo { font-family: var(--f-pixel); font-weight: 700; color: var(--tinta); font-size: clamp(2.6rem, 13vw, 4.6rem); line-height: .95; margin: 0; text-shadow: 3px 3px 0 var(--rojo), 0 0 26px rgba(247, 197, 49, .35); text-wrap: balance; }
+.entrada { max-width: 34ch; margin: 0; font-size: 1.15rem; line-height: 1.4; }
+.pasos { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; max-width: 360px; text-align: left; }
+.pasos li { display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: start; font-size: 1.05rem; line-height: 1.35; }
+.pasos b { font-family: var(--f-pixel); background: var(--rojo); color: var(--tinta); border-radius: 8px; display: grid; place-items: center; height: 34px; font-size: 1.2rem; }
+#portada { width: min(100%, 340px); height: auto; image-rendering: pixelated; }
+.aviso-premio { margin: 0; font-family: var(--f-pixel); color: var(--oro); font-size: 1.2rem; }
+.boton-principal { text-decoration: none; display: inline-block; background: var(--rojo); color: var(--tinta); border: 0; border-radius: 14px; padding: 14px 30px; font-family: var(--f-pixel); font-weight: 700; font-size: 1.35rem; letter-spacing: .03em; box-shadow: 0 5px 0 #8f1717; }
+.boton-principal:hover { filter: brightness(1.1); }
+.boton-principal:active { transform: translateY(3px); box-shadow: 0 2px 0 #8f1717; }
+.boton-principal:disabled { opacity: .6; cursor: default; }
+.boton-secundario { background: transparent; color: var(--tinta); border: 2px solid var(--raya); border-radius: 14px; padding: 10px 20px; font-family: var(--f-pixel); font-size: 1.05rem; text-decoration: none; display: inline-block; }
+.pie { color: var(--tenue); font-size: 1rem; margin: 0; max-width: 36ch; }
+.pie strong { color: var(--oro); font-weight: 600; }
+
+/* ---------- Juego ---------- */
+#juego { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 6px; position: relative; }
+.barra { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.barra .nivel { font-family: var(--f-pixel); color: var(--oro); font-size: 1.05rem; white-space: nowrap; }
+.barra .nombre { font-family: var(--f-pixel); font-size: 1.05rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-right: auto; min-width: 0; }
+.barra .dato { font-family: var(--f-pixel); color: var(--tenue); font-variant-numeric: tabular-nums; }
+.barra button { background: var(--noche-2); color: var(--tinta); border: 1px solid var(--raya); border-radius: 999px; min-width: 38px; height: 38px; padding: 0 10px; font-size: 1.05rem; }
+#lienzo-wrap { min-height: 0; position: relative; }
+#lienzo { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+#aviso { position: absolute; left: 50%; top: 46px; transform: translateX(-50%); width: max-content; max-width: 92%; background: rgba(14, 26, 51, .92); border: 2px solid var(--oro); color: var(--tinta); padding: 8px 14px; border-radius: 12px; text-align: center; font-size: 1.02rem; line-height: 1.3; pointer-events: none; transition: opacity .4s; z-index: 2; }
+#aviso.fuera { opacity: 0; }
+
+/* ---------- Capas (dibujo terminado, atasco, ayuda) ---------- */
+.capa { position: fixed; inset: 0; z-index: 5; background: rgba(8, 14, 30, .78); display: grid; place-items: end center; }
+.hoja { width: 100%; max-width: 560px; box-sizing: border-box; background: var(--noche-2); border-top: 3px solid var(--oro); border-radius: 18px 18px 0 0; padding: 20px max(16px, env(safe-area-inset-right, 0px)) calc(22px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; box-shadow: 0 -20px 40px rgba(0, 0, 0, .5); max-height: 100%; overflow-y: auto; }
+.hoja canvas { image-rendering: pixelated; width: 120px; height: auto; }
+.hoja h2 { font-family: var(--f-pixel); font-weight: 700; color: var(--oro); font-size: 1.8rem; margin: 0; line-height: 1.1; }
+.hoja p { margin: 0; max-width: 36ch; font-size: 1.1rem; line-height: 1.38; }
+.hoja .pasos { margin-block: 4px; }
+.chip { font-family: var(--f-pixel); background: var(--rojo); color: var(--tinta); border-radius: 999px; padding: 5px 14px; font-size: 1.02rem; }
+.estrellitas { font-size: 1.6rem; letter-spacing: .1em; margin: 0; }
+
+/* ---------- Carné de elfo ---------- */
+.carne { background: var(--papel); color: var(--papel-tinta); width: min(100%, 360px); box-sizing: border-box; border-radius: 12px; text-align: left; position: relative; box-shadow: 0 10px 30px rgba(0, 0, 0, .45); transform: rotate(-1deg); overflow: hidden; }
+.carne h2 { font-family: var(--f-pixel); font-weight: 700; font-size: 1.05rem; letter-spacing: .04em; margin: 0; background: var(--rojo); color: var(--tinta); padding: 9px 16px; }
+.carne .cuerpo { display: grid; grid-template-columns: 74px 1fr; gap: 12px; padding: 14px 16px 18px; align-items: start; }
+.carne canvas { width: 74px; height: auto; image-rendering: pixelated; background: #e7f1fb; border-radius: 8px; border: 2px solid var(--papel-tinta); }
+.carne dl { display: grid; grid-template-columns: auto 1fr; gap: 5px 10px; margin: 0; font-size: 1.05rem; }
+.carne dt { font-family: var(--f-pixel); font-size: .88rem; align-self: baseline; color: #5a4b70; }
+.carne dd { margin: 0; font-weight: 700; min-width: 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.sello-premio { color: var(--rojo) !important; border-color: var(--rojo) !important; }
+.figura-imagen { margin: 0; width: min(100%, 260px); display: grid; gap: 8px; }
+.figura-imagen img { width: 100%; height: auto; border-radius: 8px; box-shadow: 0 0 0 1px var(--raya); }
+.figura-imagen figcaption { color: var(--tenue); font-size: .95rem; line-height: 1.3; }
+.sello { position: absolute; right: 10px; bottom: 8px; font-family: var(--f-pixel); font-weight: 700; color: var(--verde); border: 3px solid var(--verde); border-radius: 8px; padding: 0 8px; font-size: 1.15rem; transform: rotate(-12deg); opacity: .85; background: rgba(251, 243, 223, .7); }
+.programa { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; font-size: 1.1rem; }
+.programa b { font-family: var(--f-pixel); color: var(--oro); font-weight: 500; margin-right: 6px; font-variant-numeric: tabular-nums; }
+.premio { width: min(100%, 360px); box-sizing: border-box; border: 2px dashed var(--oro); border-radius: 12px; padding: 12px 16px; display: grid; gap: 4px; }
+.premio p { margin: 0; font-size: 1.08rem; line-height: 1.35; }
+.premio strong { color: var(--oro); font-family: var(--f-pixel); font-weight: 700; }
+.premio .letra-pequena { color: var(--tenue); font-size: .95rem; }
+.editar { width: min(100%, 360px); text-align: left; border: 1px solid var(--raya); border-radius: 12px; padding: 10px 14px; background: var(--noche-2); box-sizing: border-box; }
+.editar summary { cursor: pointer; font-family: var(--f-pixel); color: var(--oro); font-size: 1.05rem; }
+.editar[open] { display: grid; gap: 6px; }
+.editar label { font-family: var(--f-pixel); color: var(--tenue); font-size: .95rem; margin-top: 4px; }
+.editar input { font: inherit; font-size: 1.1rem; font-weight: 600; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--raya); background: var(--noche); color: var(--tinta); width: 100%; box-sizing: border-box; }
+#edit-aviso { margin: 0; min-height: 1.3em; color: var(--oro); font-size: 1rem; }
+.editar .boton-secundario { justify-self: start; }
+#carne-figura { margin: 0; width: min(100%, 300px); display: grid; gap: 8px; }
+#carne-figura img { width: 100%; height: auto; border-radius: 8px; box-shadow: 0 0 0 1px var(--raya); }
+#carne-figura figcaption { color: var(--tenue); font-size: 1rem; line-height: 1.3; }
+.enlace-mapa { color: var(--tinta); text-decoration: underline; text-decoration-color: var(--oro); text-underline-offset: 3px; }
+.acciones { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+#texto-compartir { width: min(100%, 360px); font: inherit; font-size: .95rem; background: var(--noche-2); color: var(--tinta); border: 1px solid var(--raya); border-radius: 8px; padding: 8px; resize: none; box-sizing: border-box; }
+</style>
+
+</head>
+<body>
+<div id="app">
+
+  <!-- ===================== INICIO ===================== -->
+  <section id="inicio" class="pantalla">
+    <p class="antetitulo">Navidad en Puente Tablas</p>
+    <h1 class="titulo">Los elfos del Puente</h1>
+    <canvas id="portada" width="170" height="74" aria-hidden="true"></canvas>
+    <p class="entrada">Los elfos de Papá Noel tienen que recoger los <strong>7 dibujos</strong> de cubitos de colores antes del domingo 20 de diciembre. ¿Les echas una mano? Pasa el dibujo 4 y tendrás premio; termina los 7 y serás elfo oficial.</p>
+    <ol class="pasos">
+      <li><b>1</b><span>Toca un elfo: sale de la casa y da la vuelta al marco.</span></li>
+      <li><b>2</b><span>Se lleva los cubitos <strong>de su color</strong> que tiene delante. El número es cuántos puede llevar.</span></li>
+      <li><b>3</b><span>Si le sobran, espera en un hueco. ¡Si se llenan los huecos, hay atasco!</span></li>
+    </ol>
+    <p class="aviso-premio">🎁 ¡Premio para los peques que pasen el dibujo 4!</p>
+    <button id="btn-empezar" class="boton-principal" type="button">¡A jugar!</button>
+    <button id="btn-ver-vale" class="boton-secundario" type="button" hidden>🎁 Ver mi vale de premio</button>
+    <button id="btn-de-nuevo" class="boton-secundario" type="button" hidden>Empezar desde el principio</button>
+    <p class="pie">Para todas las edades · <strong>Domingo 20 de diciembre</strong> · Zambombada, Papá Noel y espectáculo de luces · Campo de Fútbol de Puente Tablas</p>
+  </section>
+
+  <!-- ===================== JUEGO ===================== -->
+  <section id="juego" class="pantalla" hidden>
+    <div class="barra">
+      <span class="nivel" id="hud-nivel">1/7</span>
+      <span class="nombre" id="hud-nombre">El árbol</span>
+      <span class="dato" id="hud-tiempo">0:00</span>
+      <button id="btn-ayuda" type="button" aria-label="Cómo se juega">?</button>
+      <button id="btn-reiniciar" type="button" aria-label="Empezar este dibujo otra vez">↺</button>
+      <button id="btn-sonido" type="button" aria-pressed="true" aria-label="Sonido">🔊</button>
+    </div>
+    <div id="lienzo-wrap">
+      <canvas id="lienzo" role="img" aria-label="Tablero: dibujo de cubitos dentro de un marco y, debajo, la Casa de Papá Noel con los elfos"></canvas>
+      <p id="aviso" class="fuera" role="status"></p>
+    </div>
+  </section>
+
+  <!-- ===================== DIBUJO TERMINADO ===================== -->
+  <section id="cartela" class="capa" hidden>
+    <div class="hoja" role="dialog" aria-labelledby="cartela-titulo">
+      <canvas id="cartela-dibujo" width="16" height="16" aria-hidden="true"></canvas>
+      <h2 id="cartela-titulo">¡El árbol de Navidad!</h2>
+      <p id="cartela-texto"></p>
+      <span class="chip" id="cartela-dato"></span>
+      <button id="btn-siguiente" class="boton-principal" type="button">Siguiente dibujo</button>
+    </div>
+  </section>
+
+  <!-- ===================== VALE DE PREMIO (al pasar el dibujo 4) ===================== -->
+  <section id="vale" class="capa" hidden>
+    <div class="hoja" role="dialog" aria-labelledby="vale-titulo">
+      <h2 id="vale-titulo">🎁 ¡Premio conseguido!</h2>
+      <p>Has pasado el dibujo 4. ¡Ya eres elfo aprendiz y tienes premio!</p>
+      <div class="carne">
+        <h2>Taller de Papá Noel · Vale de premio</h2>
+        <div class="cuerpo">
+          <canvas id="vale-elfo" width="13" height="16" aria-hidden="true"></canvas>
+          <dl>
+            <dt>Elfo nº</dt><dd id="v-num">PT-427</dd>
+            <dt>Rango</dt><dd>Elfo aprendiz</dd>
+            <dt>Dibujos</dt><dd>4 de 7</dd>
+            <dt>Tiempo</dt><dd id="v-tiempo">3:00</dd>
+          </dl>
+        </div>
+        <span class="sello sello-premio">Premio</span>
+      </div>
+      <div class="premio">
+        <p>Niños y niñas (o sus padres y madres): enseñad este vale en la puerta de la Casa de Papá Noel el <strong>domingo 20 de diciembre</strong> y el peque se llevará un detalle navideño.</p>
+        <p class="letra-pequena">Uno por niño o niña, hasta agotar existencias. Guarda el vale para no perderlo.</p>
+      </div>
+      <button id="btn-guardar-vale" class="boton-principal" type="button">Guardar mi vale</button>
+      <figure id="vale-figura" class="figura-imagen" hidden>
+        <img id="vale-img" alt="Tu vale de premio de Los elfos del Puente">
+        <figcaption>Mantén el dedo sobre la imagen para guardarla en tu móvil.</figcaption>
+      </figure>
+      <p class="pie">¿Te atreves con los 3 últimos? Si los terminas, tendrás el carné de elfo oficial.</p>
+      <button id="btn-vale-seguir" class="boton-secundario" type="button">Seguir jugando</button>
+    </div>
+  </section>
+
+  <!-- ===================== ATASCO ===================== -->
+  <section id="atasco" class="capa" hidden>
+    <div class="hoja" role="alertdialog" aria-labelledby="atasco-titulo">
+      <h2 id="atasco-titulo">¡Atasco en el taller!</h2>
+      <p>Un elfo ha vuelto con sitio libre en el saco y no quedaba ningún hueco para esperar. Piensa bien a quién mandas… ¡y otra vez!</p>
+      <button id="btn-reintentar" class="boton-principal" type="button">Probar otra vez</button>
+    </div>
+  </section>
+
+  <!-- ===================== AYUDA ===================== -->
+  <section id="ayuda" class="capa" hidden>
+    <div class="hoja" role="dialog" aria-labelledby="ayuda-titulo">
+      <h2 id="ayuda-titulo">Cómo se juega</h2>
+      <ol class="pasos">
+        <li><b>1</b><span>Toca el primer elfo de una fila. Sale de la Casa de Papá Noel y da una vuelta al marco.</span></li>
+        <li><b>2</b><span>Al pasar, se lleva los cubitos <strong>de su color</strong> que estén a la vista, en el borde del dibujo. El número es cuántos le caben en el saco.</span></li>
+        <li><b>3</b><span>Si acaba la vuelta con sitio en el saco, espera en un hueco. Tócalo para que dé otra vuelta.</span></li>
+        <li><b>4</b><span>Hay 5 huecos. Si se llenan y otro elfo necesita sitio… ¡atasco!</span></li>
+      </ol>
+      <button id="btn-cerrar-ayuda" class="boton-principal" type="button">¡Entendido!</button>
+    </div>
+  </section>
+
+  <!-- ===================== FINAL ===================== -->
+  <section id="fin" class="pantalla" hidden>
+    <p class="antetitulo">¡Has terminado los 7 dibujos!</p>
+    <h1 class="titulo">¡Ya eres elfo oficial!</h1>
+    <p class="entrada" id="fin-resumen">Has ayudado a los elfos en 5:00.</p>
+    <div class="carne">
+      <h2>Taller de Papá Noel · Carné de elfo</h2>
+      <div class="cuerpo">
+        <canvas id="carne-elfo" width="13" height="16" aria-hidden="true"></canvas>
+        <dl>
+          <dt>Elfo nº</dt><dd id="c-num">PT-427</dd>
+          <dt>Nombre</dt><dd id="c-nombre">Elfa Aceituna</dd>
+          <dt>Oficio</dt><dd id="c-oficio">Varea aceitunas</dd>
+          <dt>Tiempo</dt><dd id="c-tiempo">5:00</dd>
+          <dt>Taller</dt><dd>Puente Tablas</dd>
+        </dl>
+      </div>
+      <span class="sello">Oficial</span>
+    </div>
+    <details class="editar" id="editar">
+      <summary>✏️ Cambiar nombre y oficio</summary>
+      <label for="edit-nombre">Nombre</label>
+      <input id="edit-nombre" type="text" maxlength="24" autocomplete="off" spellcheck="false">
+      <label for="edit-oficio">Oficio</label>
+      <input id="edit-oficio" type="text" maxlength="28" autocomplete="off" spellcheck="false">
+      <p id="edit-aviso" role="status"></p>
+      <button id="btn-azar" class="boton-secundario" type="button">🎲 Otro al azar</button>
+    </details>
+    <div class="premio">
+      <p><strong>¡Premio para los peques!</strong> Niños y niñas (o sus padres y madres): enseñad este carné en la puerta de la Casa de Papá Noel el domingo 20 de diciembre y el peque se llevará un detalle navideño.</p>
+      <p class="letra-pequena">Uno por niño o niña: vale este carné o el vale del dibujo 4. Hasta agotar existencias.</p>
+    </div>
+    <button id="btn-carne" class="boton-principal" type="button">Guardar mi carné</button>
+    <figure id="carne-figura" hidden>
+      <img id="carne-img" alt="Tu carné de elfo oficial de Puente Tablas">
+      <figcaption>Mantén el dedo sobre la imagen para guardarla en tu móvil, o compártela en tus stories.</figcaption>
+    </figure>
+    <p class="entrada">¡Te esperamos en la fiesta!</p>
+    <ul class="programa" id="programa"></ul>
+    <p class="pie"><strong>Domingo 20 de diciembre · Puente Tablas (Jaén)</strong><br>Para todas las edades. Niños y niñas, siempre acompañados.</p>
+    <div class="acciones">
+      <a id="btn-whatsapp" class="boton-principal" href="https://wa.me/" target="_blank" rel="noopener">Compartir por WhatsApp</a>
+      <button id="btn-copiar" class="boton-secundario" type="button">Copiar mensaje</button>
+      <button id="btn-otra" class="boton-secundario" type="button">Volver a jugar</button>
+    </div>
+    <label class="pie" for="texto-compartir">Mensaje para compartir</label>
+    <textarea id="texto-compartir" rows="5" readonly></textarea>
+    <p class="pie">Organiza: AA.VV. Puente Ibérico</p>
+  </section>
+</div>
+
+<script>
+// Enlace público del juego: lo rellena construir.py.
+const URL_JUEGO = "https://puentetablas.es/navidad/juego/";
+const DIRECCION_CORTA = "puentetablas.es/navidad/juego";
+
+/* ---------- Programa del día (borrador: confirmar horas antes de publicar) ---------- */
+const PROGRAMA = [
+  ["12:30h", "Barra con precios populares y Papá Noel en su casa, con photocall"],
+  ["15:00h", "Tardeo con DJ (hasta las 17:00h)"],
+  ["16:00h", "Hinchable para los peques (hasta las 18:00h)"],
+  ["17:30h", "Zambomba con el grupo Tcanté"],
+  ["Al anochecer", "Espectáculo de luces"],
+];
+const MAPA = "https://www.google.com/maps/search/?api=1&query=37.80087669389174%2C-3.747927235392004";
+
+/* ---------- Colores de los cubitos y de los elfos ---------- */
+const HUECOS = 5;
+const DIBUJOS_PREMIO = 4; // al pasar este dibujo se consigue el vale de premio
+const PALETA = {
+  r: { nombre: "rojo", c: "#e2332f" }, g: { nombre: "verde", c: "#2f9e44" }, y: { nombre: "amarillo", c: "#f7c531" },
+  b: { nombre: "azul", c: "#2d6cdf" }, w: { nombre: "blanco", c: "#f3f1ea" }, m: { nombre: "marrón", c: "#8b5a2b" },
+  p: { nombre: "morado", c: "#7d3c98" }, n: { nombre: "naranja", c: "#ef7d22" }, k: { nombre: "gris", c: "#9aa1ad" },
+  c: { nombre: "celeste", c: "#86cff2" }, d: { nombre: "verde oscuro", c: "#1d6b35" }, o: { nombre: "gris oscuro", c: "#5f6673" },
+  a: { nombre: "azul noche", c: "#22336b" },
+};
+
+/* ---------- Los 7 dibujos (pixel art original). "." = hueco vacío ---------- */
+const NIVELES = [
+  { nombre: "El árbol", titulo: "¡El árbol de Navidad!", tope: 8, columnas: 2, mezcla: 2, fusion: 0.2, semilla: 101,
+    texto: "Este año, junto a la Casa de Papá Noel, habrá un árbol de luces que bailan con la música.",
+    dato: "Al anochecer · Espectáculo de luces",
+    arte: [
+      ".....yy.....",
+      "....yyyy....",
+      ".....gy.....",
+      "....ygdd....",
+      "...gggdyd...",
+      "...gggrdd...",
+      "..ggggdddd..",
+      ".yggggydddd.",
+      "...ggrddd...",
+      "..ggggdydd..",
+      ".grgryrdddy.",
+      "gggygmmrdddd",
+      ".....mm.....",
+      "............",
+    ] },
+  { nombre: "El olivo", titulo: "¡El olivo!", tope: 15, columnas: 3, mezcla: 96, fusion: 0.3, semilla: 3839,
+    texto: "En diciembre, los olivares de Jaén están en plena recogida de la aceituna. ¡Hasta los elfos echan una mano!",
+    dato: "Campo de Fútbol de Puente Tablas",
+    arte: [
+      "cccccccccccccyyc",
+      "ccccggggcgppyyyc",
+      "cccgpggggggpgycc",
+      "cccgggggggggpccc",
+      "ccgggggggggggggc",
+      "cggggggggggggggc",
+      "cgddddggpgdpddpc",
+      "ggddddpdddddddgg",
+      "cggccddmmddccggc",
+      "ccccccccmccccccc",
+      "ccccccccmmcccccc",
+      "cccccccmmccccccc",
+      "cccccccmmccccccc",
+      "nnnnnnmmmcnnnnnn",
+      "nnnnmnnnmpnnnpmn",
+      "nmnnnnnnnmnpnnnn",
+    ] },
+  { nombre: "El ochío", titulo: "¡Un ochío!", tope: 18, columnas: 3, mezcla: 120, fusion: 0.3, semilla: 2123,
+    texto: "El ochío es un pan típico de Jaén con pimentón por encima. Los elfos dicen que es su merienda favorita.",
+    dato: "12:30h · Barra con precios populares",
+    arte: [
+      "....................",
+      "......nnnyynnn......",
+      "....nnyyywyryynn....",
+      "...nryyyyyyyryyyn...",
+      "..nyyyyyyrywyyyyyn..",
+      ".nnywwyyyyrwyyyyynn.",
+      ".nyywyyryyyyyyyryyn.",
+      ".nyyyyyyrwyyyyyyrwn.",
+      ".nnyyryywyyywryyynn.",
+      ".nnyywryyyyywwryynn.",
+      "..nnyyyywyyrwyyynn..",
+      "..nnnwyyyyyyryynnn..",
+      "....nnnyyryyynnn....",
+      ".....nnnnnnnnnn.....",
+      "..ccwwwwwnnwwwwwcc..",
+      "ccwwwwwwwwwwwwwwwwcc",
+      ".cccccccwwwwccccccc.",
+      "....cccccccccccc....",
+    ] },
+  { nombre: "La zambomba", titulo: "¡La zambomba!", tope: 20, columnas: 4, mezcla: 240, fusion: 0.35, semilla: 3942,
+    texto: "Sin zambomba no hay Navidad. ¡Tráete la tuya, una pandereta o una botella de anís y canta con nosotros!",
+    dato: "17:30h · Zambomba con el grupo Tcanté",
+    arte: [
+      ".........yy.........",
+      ".........mm.........",
+      ".........mm.........",
+      ".........mm.........",
+      ".........mm.........",
+      ".........mm.........",
+      ".........mm.........",
+      ".........mm.........",
+      "....wwwwwwwwwwww....",
+      "..wwwwwwwwwwwwwwww..",
+      "..rrrrrrrrrrrrrrrr..",
+      "..rrrrrrrrrrrrrrrr..",
+      "...nnnnnnnnnnnnnr.r.",
+      "..nnnnnnnnnnnnnmrmr.",
+      ".nnnnnnnnnnnnnnnmnm.",
+      ".yyyyyyyyyyyyyymymy.",
+      "nnnnnnnnnnnnnnnnmnmn",
+      "gnngnngnngnngnnmnmgm",
+      ".nnnnnnnnnnnnnnnmnm.",
+      ".nynynynynynynymymy.",
+      "..nnnnnnnnnnnnnnmn..",
+      "...nnnnnnnnnnnnmn...",
+      "....nnnnnnnnnnnn....",
+      "......nnnnnnnn......",
+    ] },
+  { nombre: "La Casa de Papá Noel", titulo: "¡La Casa de Papá Noel!", tope: 30, columnas: 4, mezcla: 60, fusion: 0.4, semilla: 4448,
+    texto: "Los antiguos vestuarios del Campo de Fútbol se convierten en la Casa de Papá Noel. Allí recibirá a los niños y las niñas.",
+    dato: "12:30h · Papá Noel en su casa, con photocall",
+    arte: [
+      "aaaaaaaaaaaaaaaaaaawwaaa",
+      "aaaaaaaaaaaaaaaaaawwaaaa",
+      "aaaaaaaaaaaaaaaaaawaaaaa",
+      "aaaaaaaaaaaaaaaawwwwwaaa",
+      "aaayaayaaawrrwaaaoooyaaa",
+      "aaaaaaaaawrrrrwaaoooaaay",
+      "aaaaaaawwrrrrrrwwoooaaay",
+      "aaaaaawwrrrrrrrrwwooaaaa",
+      "aaaaawrrrrrrrrrrrrwoaaay",
+      "aaaawrrrrrrrrrrrrrrwyaaa",
+      "yaawrrrrrrrrrrrrrrrrwaaa",
+      "aawrrrrrrrrrrrrrrrrrrwaa",
+      "awrrrrrrrrrrrrrrrrrrrrwa",
+      "rgwrgwrgwrgwrgwrgwrgwrgw",
+      "ammmmmmmmmggggmmmmmmmmma",
+      "ammmmmmmmmggggmmmmmmmmma",
+      "aooyymyyoorrrrooyymmyooa",
+      "ammmmmmmmmryyrmmmmmmmmma",
+      "ammyymyymmryyrmmyymmymma",
+      "aooooooooorrrroooooooooa",
+      "ammmmmmmmmrrrrmmmmmmmmma",
+      "ammmmmmmmmrrrrmmmmmmmmma",
+      "aooooooooorrrroooooooooa",
+      "wwwwwwwwwwwwwwwwwwwwwwww",
+    ] },
+  { nombre: "El castillo", titulo: "¡El castillo de Santa Catalina!", tope: 35, columnas: 4, mezcla: 80, fusion: 0.4, semilla: 2328,
+    texto: "Desde lo alto del cerro, el castillo de Santa Catalina vigila Jaén… y esta Navidad también el camino del trineo.",
+    dato: "Domingo 20 de diciembre",
+    arte: [
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "aaaaaaaaaaaaaaaaaaaaaawwwwaa",
+      "aaaaaaaaaaaaaaaaaaaaaawwwwaa",
+      "aaaaaaaaaaaaaaayaaaaaywwwwaa",
+      "aaaaaaaaaaaaayaaaaaaaaaaaaaa",
+      "aaaaaaaaakakykaaaaaaaaaaaaaa",
+      "aaaaaaaaakkkkkoayaaaaaaaaaaa",
+      "aaaaaaaaakkkkkoaaaaaaaaaaaaa",
+      "aaaaaaaaykkkkkoaaaaaaaaaaaaa",
+      "aakakakaakkkkkoaaaaaaaaaaaaa",
+      "aakkkkoaakkkkkoaakakakaawaaa",
+      "aakkkkoaakkkkkoaakkkkoawwwaa",
+      "aakykkkakkkkkkoakkkkkoaawaaa",
+      "aakkkkoookkkkkooookkkoaawaaa",
+      "aakkkkkkkkkkkkokkkkkkoaawaaa",
+      "aakkkkkkkkkkkkokkkkkkoaawaaa",
+      "aakkkkkkkkymmyokkkkkkoaawaaa",
+      "aakkkkkkkkkmmkokkkkkkodaaaaa",
+      "aakkkkkkkkkmmkokkkkkkodddaaa",
+      "aggggggggggggggggdddddddddda",
+      "gggggggggggggggggddddddddddd",
+      "gggggggggggggggggddddddddddd",
+      "gggggggggggggggggddddddddddd",
+    ] },
+  { nombre: "El puente", titulo: "¡El puente!", tope: 40, columnas: 4, mezcla: 60, fusion: 0.45, semilla: 3945,
+    texto: "Puente Tablas, junto al río Guadalbullón, donde hace más de 2.000 años ya vivían los íberos. ¡Y ahora, los elfos!",
+    dato: "Domingo 20 de diciembre · Campo de Fútbol",
+    arte: [
+      "aaaaaaaaaayaaaaaaaaaaaaaayayaaaa",
+      "aaayaaaaaaaaaaayaaaaaaaaaaaaaaaa",
+      "ayaaaaaaayaaaaaaaaaaaaaawwwwaaaa",
+      "aaayaaaaaaaaaaaaaaaaaaawwwwwaaaa",
+      "yaaaaaaaaaaaaaaaaayaaaawwwwwaaaa",
+      "aaaaaayayaaaaaaaaaaaaaaawwwaaaaa",
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "aaaaayaaaaayaaaaaayaaaaaaaaaaaaa",
+      "adddaaayaaaaaaaaaaaaaaaaaaaaddda",
+      "ddddddaaaaaayaayaaaaaaaaaadddddd",
+      "ddddddaaaaaaaaaaaaaayaaaaadddddd",
+      "ddddddaaaaaaaaaaaaaaaaaaaadddddd",
+      "dddddaaaaaaaaaaaaaaaaaaaaaaddddd",
+      "aamaaaaaaaaaaaaaaaaaaaaaaaaaamaa",
+      "rygyrygyrygyrygyrygyrygyrygyrygy",
+      "oooooooooooooooooooooooooooooooo",
+      "oooooooooooooooooooooooooooooooo",
+      "oooooooooooooooooooooooooooooooo",
+      "kkkkkoooaoookkokokkooooaooookkkk",
+      "kkkkooaaaaaaokkkokkoaaaaaaookkkk",
+      "kkkooaaaaaaaaokkkooaaaaaaaaookkk",
+      "kkkoaaaaaaaaaookkkoaaaaaaaaaokkk",
+      "kkoobbbcbbbcbbokkobbbbbbbbbbookk",
+      "bbbbbbcbbbbbcbbkkcccbbbbbbcbbbbb",
+      "bbbbbcbbbccbbbbkkbbbcbbbbbbbbbcb",
+      "bbbbbbbbbbbbbbbkkcbbbbcbbbcbbbbc",
+    ] },
+];
+const NOMBRES = ["Elfo Pestiño", "Elfa Aceituna", "Elfo Ochío", "Elfa Zambomba", "Elfo Mantecado", "Elfa Polvorona", "Elfo Buñuelo",
+  "Elfa Lucecita", "Elfo Cascabel", "Elfa Pandereta", "Elfo Turrón", "Elfa Estrellita"];
+const OFICIOS = ["Pinta cubitos", "Varea aceitunas", "Afina zambombas", "Hornea ochíos", "Vigila el puente", "Enciende las luces",
+  "Envuelve regalos", "Reparte cartas"];
+
+const $ = (s) => document.querySelector(s);
+// Estadísticas: solo envía datos si la persona ha aceptado las cookies (si no, no hace nada)
+function medir(evento, datos) { try { if (window.gtag) window.gtag("event", evento, datos || {}); } catch (e) {} }
+const mmss = (ms) => { const s = Math.max(0, Math.round(ms / 1000)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+const azarDe = (lista) => lista[Math.floor(Math.random() * lista.length)];
+
+/* =====================================================================
+   LÓGICA DEL PUZLE (sin dibujo): el tablero, la vuelta y el reparto
+   ===================================================================== */
+function rng(semilla) {
+  let a = semilla >>> 0;
+  return () => { a = (a + 0x6D2B79F5) >>> 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+const rejilla = (arte) => arte.map((f) => [...f].map((ch) => (ch === "." ? null : ch)));
+const quedan = (g) => g.reduce((s, f) => s + f.filter(Boolean).length, 0);
+
+// Puntos de la vuelta, en orden: sube por la izquierda, cruza por arriba, baja por la derecha y vuelve por abajo.
+function puntosVuelta(R, C) {
+  const p = [];
+  for (let i = R - 1; i >= 0; i--) p.push(["izq", i]);
+  for (let j = 0; j < C; j++) p.push(["arr", j]);
+  for (let i = 0; i < R; i++) p.push(["der", i]);
+  for (let j = C - 1; j >= 0; j--) p.push(["aba", j]);
+  return p;
+}
+// Primer cubito que se ve desde ese punto del marco
+function aLaVista(g, lado, i) {
+  const R = g.length, C = g[0].length;
+  if (lado === "izq") { for (let j = 0; j < C; j++) if (g[i][j]) return [i, j]; }
+  else if (lado === "der") { for (let j = C - 1; j >= 0; j--) if (g[i][j]) return [i, j]; }
+  else if (lado === "arr") { for (let r = 0; r < R; r++) if (g[r][i]) return [r, i]; }
+  else { for (let r = R - 1; r >= 0; r--) if (g[r][i]) return [r, i]; }
+  return null;
+}
+// Simula la vuelta de un elfo solo; devuelve cuántos cubitos se lleva
+function vueltaSola(g, color, tope, pts) {
+  let n = 0;
+  for (const [lado, i] of pts) {
+    if (n >= tope) break;
+    const c = aLaVista(g, lado, i);
+    if (c && g[c[0]][c[1]] === color) { g[c[0]][c[1]] = null; n++; }
+  }
+  return n;
+}
+// Desempate fijo entre dos elfos que se llevarían lo mismo
+function antes(a, b) {
+  if (a.n !== b.n) return a.n > b.n;
+  if (a.de !== b.de) return a.de === "col";
+  if (a.e.color !== b.e.color) return a.e.color < b.e.color;
+  if (a.e.n !== b.e.n) return a.e.n < b.e.n;
+  return a.i < b.i;
+}
+// Jugador automático: elige cada vez el elfo (de las filas o de los huecos) que mejor viene:
+// primero los que vacían el saco en una vuelta, y evita llenar los huecos. Si no lo consigue,
+// prueba algunas variantes al azar. Devuelve la lista de elfos mandados (sus id) o null.
+function intentoResolver(nivel, columnas, azar) {
+  const g = rejilla(nivel.arte), pts = puntosVuelta(g.length, g[0].length);
+  const cols = columnas.map((c) => c.map((e) => ({ ...e }))), huecos = [], jugadas = [];
+  for (let paso = 0; paso < 800 && quedan(g); paso++) {
+    const cands = [];
+    cols.forEach((c, i) => { if (c.length) cands.push({ de: "col", i, e: c[0] }); });
+    huecos.forEach((e, i) => cands.push({ de: "hueco", i, e }));
+    if (!cands.length) return null;
+    let mejor = null;
+    for (const c of cands) {
+      const n = vueltaSola(g.map((f) => f.slice()), c.e.color, c.e.n, pts), termina = n === c.e.n;
+      let puntos = n + (termina ? 1000 : 0) + (c.de === "hueco" && n > 0 ? 50 : 0);
+      if (!termina && c.de === "col" && huecos.length >= HUECOS - 1) puntos -= 5000;
+      if (n === 0 && c.de === "hueco") puntos -= 3000;
+      if (azar) puntos += azar() * 12;
+      const o = { ...c, n, puntos };
+      if (!mejor || o.puntos > mejor.puntos || (o.puntos === mejor.puntos && antes(o, mejor))) mejor = o;
+    }
+    const el = mejor.de === "col" ? cols[mejor.i].shift() : huecos.splice(mejor.i, 1)[0];
+    jugadas.push(el.id);
+    el.n -= vueltaSola(g, el.color, el.n, pts);
+    if (el.n > 0) { if (huecos.length >= HUECOS) return null; huecos.push(el); }
+  }
+  return quedan(g) ? null : jugadas;
+}
+function resolver(nivel, columnas) {
+  let r = intentoResolver(nivel, columnas, null);
+  const azar = rng(nivel.semilla ^ 0x9e37);
+  for (let k = 0; k < 8 && !r; k++) r = intentoResolver(nivel, columnas, azar);
+  return r;
+}
+// Reparto de elfos. Se genera resolviendo el dibujo; después se mezclan las filas y algunos elfos
+// se juntan en uno con el saco más grande (tendrá que dar más de una vuelta). Solo se acepta un
+// reparto que el jugador automático sabe resolver, así que siempre tiene solución.
+// Con la semilla fija, todo el mundo juega el mismo puzle y los tiempos se pueden comparar.
+function generarElfos(nivel) {
+  for (let intento = 0; intento < 30; intento++) {
+    const cols = repartir(nivel, nivel.semilla + intento * 7919, true);
+    if (resolver(nivel, cols)) return cols;
+  }
+  return repartir(nivel, nivel.semilla, false);
+}
+function repartir(nivel, semilla, dificil) {
+  const g = rejilla(nivel.arte), R = g.length, C = g[0].length, pts = puntosVuelta(R, C), azar = rng(semilla);
+  let lista = [];
+  while (quedan(g)) {
+    const colores = [...new Set(g.flat().filter(Boolean))].sort();
+    const opciones = [];
+    for (const col of colores) {
+      const n = vueltaSola(g.map((f) => f.slice()), col, nivel.tope, pts);
+      if (n > 0) opciones.push({ col, n, peso: dificil ? 1 + n : Math.pow(n, 3) });
+    }
+    let r = azar() * opciones.reduce((s, o) => s + o.peso, 0), elegido = opciones[opciones.length - 1];
+    for (const o of opciones) { r -= o.peso; if (r <= 0) { elegido = o; break; } }
+    vueltaSola(g, elegido.col, nivel.tope, pts);
+    lista.push({ color: elegido.col, n: elegido.n });
+  }
+  if (dificil) {
+    // juntar elfos del mismo color que van seguidos (sacos de 2 vueltas)
+    const juntos = [];
+    for (const e of lista) {
+      const ult = juntos[juntos.length - 1];
+      if (ult && ult.color === e.color && ult.n + e.n <= nivel.tope * 1.6 && azar() < nivel.fusion * 2) ult.n += e.n;
+      else juntos.push({ ...e });
+    }
+    lista = juntos;
+    for (let k = 0; k < nivel.mezcla; k++) {
+      const i = Math.floor(azar() * lista.length), j = Math.min(lista.length - 1, i + 1 + Math.floor(azar() * 3));
+      [lista[i], lista[j]] = [lista[j], lista[i]];
+    }
+  }
+  const cols = Array.from({ length: nivel.columnas }, () => []);
+  lista.forEach((e, i) => { e.id = i; cols[i % nivel.columnas].push(e); });
+  return cols;
+}
+
+/* =====================================================================
+   ESTADO
+   ===================================================================== */
+const CLAVE = "elfos-puente-2026";
+let state = { fase: "inicio", nivel: 0, ms: 0, sonido: true, nombre: "", oficio: "", num: "", colorElfo: "r", fin: false, premio: false, msVale: 0 };
+try { const v = JSON.parse(localStorage.getItem(CLAVE) || "null"); if (v) Object.assign(state, v, { fase: "inicio" }); } catch (e) {}
+function guardar() {
+  try { localStorage.setItem(CLAVE, JSON.stringify({ nivel: state.nivel, ms: state.ms, sonido: state.sonido, nombre: state.nombre, oficio: state.oficio, num: state.num, colorElfo: state.colorElfo, fin: state.fin, premio: state.premio, msVale: state.msVale })); } catch (e) {}
+}
+
+let partida = null;      // estado del dibujo en juego
+let velocidad = 1;       // para las pruebas automáticas
+let ultimo = 0, ultimoGuardado = 0;
+
+function empezarNivel() {
+  const nv = NIVELES[state.nivel];
+  const g = rejilla(nv.arte);
+  partida = {
+    nv, g, R: g.length, C: g[0].length, pts: puntosVuelta(g.length, g[0].length),
+    columnas: generarElfos(nv).map((col) => col.map((e) => ({ ...e }))),
+    huecos: Array(HUECOS).fill(null), cinta: [], vuelos: [], chispas: [], estado: "jugando", reloj: 0, ganadoEn: 0,
+  };
+  $("#hud-nivel").textContent = (state.nivel + 1) + "/" + NIVELES.length;
+  $("#hud-nombre").textContent = nv.nombre;
+  maquetar();
+  if (state.nivel === 0) aviso("Toca un elfo para que salga de la casa y dé la vuelta al marco.", 5000);
+  else aviso(nv.nombre + ": ¡a por ello!", 1800);
+}
+
+/* =====================================================================
+   SONIDO (Web Audio, sin archivos)
+   ===================================================================== */
+let actx = null;
+function audio() {
+  if (!state.sonido) return null;
+  try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === "suspended") actx.resume(); } catch (e) { return null; }
+  return actx;
+}
+function nota(f, ini, dur, tipo = "triangle", vol = .14, f2) {
+  const a = audio(); if (!a) return;
+  const o = a.createOscillator(), gn = a.createGain(), t = a.currentTime + ini;
+  o.type = tipo; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+  gn.gain.setValueAtTime(0.0001, t); gn.gain.exponentialRampToValueAtTime(vol, t + .015); gn.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(gn).connect(a.destination); o.start(t); o.stop(t + dur + .05);
+}
+const ESCALA = [523, 587, 659, 784, 880, 1047, 1175, 1319];
+let notaTomar = 0;
+const sonidoTomar = () => { nota(ESCALA[notaTomar++ % ESCALA.length], 0, .09, "square", .045); };
+const sonidoSalir = () => { nota(392, 0, .08, "triangle", .1, 600); };
+const sonidoListo = () => { nota(1319, 0, .12, "triangle", .09); nota(1760, .07, .16, "triangle", .07); };
+const sonidoHueco = () => { nota(330, 0, .12, "triangle", .08, 260); };
+const sonidoGanar = () => { [784, 988, 1175, 1568, 1319, 1568].forEach((f, i) => nota(f, i * .11, .3, "triangle", .12)); [1, 1.5].forEach((d) => nota(2637, d * .2, .08, "sine", .04)); };
+const sonidoAtasco = () => { nota(300, 0, .25, "sawtooth", .07, 200); nota(220, .22, .4, "sawtooth", .07, 140); };
+
+/* =====================================================================
+   DIBUJO
+   ===================================================================== */
+const lienzo = $("#lienzo"), cx = lienzo.getContext("2d");
+let L = null; // maqueta (posiciones en píxeles CSS)
+
+const SPRITE = [
+  "....W....",
+  "....CC...",
+  "...CCC...",
+  "..CCCCC..",
+  ".WWWWWWW.",
+  "SSSSSSSSS",
+  ".SKSSSKS.",
+  "..SSRSS..",
+  ".CCCCCCC.",
+  "SCCKYKCCS",
+  ".CCCCCCC.",
+  ".GG...GG.",
+];
+function mezclar(hex, otro, k) {
+  const a = parseInt(hex.slice(1), 16), b = parseInt(otro.slice(1), 16);
+  const c = (s) => Math.round(((a >> s) & 255) * (1 - k) + ((b >> s) & 255) * k);
+  return "#" + ((1 << 24) | (c(16) << 16) | (c(8) << 8) | c(0)).toString(16).slice(1);
+}
+const CLARO = {}, OSCURO = {};
+for (const k in PALETA) { CLARO[k] = mezclar(PALETA[k].c, "#ffffff", .38); OSCURO[k] = mezclar(PALETA[k].c, "#000000", .32); }
+
+// Dibuja un elfo: (x, y) = centro de los pies; h = alto en píxeles
+function dibujarElfo(c, x, y, h, color, n, opc = {}) {
+  const p = h / SPRITE.length, w = p * 9, x0 = x - w / 2, y0 = y - h;
+  const cuerpo = PALETA[color].c;
+  const banda = color === "w" ? "#e2332f" : "#ffffff";
+  const tonos = { C: cuerpo, W: banda, S: "#f2c9a0", K: "#2a1d1a", R: "#e8807a", G: "#3b2a20", Y: "#f7c531" };
+  c.save();
+  if (opc.alfa !== undefined) c.globalAlpha = opc.alfa;
+  c.fillStyle = "#1b1430";
+  SPRITE.forEach((fila, i) => [...fila].forEach((ch, j) => { if (ch !== ".") c.fillRect(x0 + (j - 1) * p, y0 + (i - 1) * p, p * 3, p * 3); }));
+  SPRITE.forEach((fila, i) => [...fila].forEach((ch, j) => {
+    if (ch === ".") return;
+    c.fillStyle = tonos[ch]; c.fillRect(Math.floor(x0 + j * p), Math.floor(y0 + i * p), Math.ceil(p) + .5, Math.ceil(p) + .5);
+  }));
+  if (n !== undefined && n !== null) {
+    const fs = Math.max(11, p * 4.3);
+    c.font = "700 " + fs + "px Fredoka, Arial, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle";
+    c.lineWidth = Math.max(3, fs * .28); c.strokeStyle = "#1b1430"; c.lineJoin = "round";
+    const ty = y0 + p * 9.6;
+    c.strokeText(String(n), x, ty); c.fillStyle = "#ffffff"; c.fillText(String(n), x, ty);
+  }
+  c.restore();
+}
+
+function dibujarCubito(c, x, y, s, col) {
+  const b = Math.max(1, s * .16);
+  c.fillStyle = PALETA[col].c; c.fillRect(x, y, s, s);
+  c.fillStyle = CLARO[col]; c.fillRect(x, y, s, b); c.fillRect(x, y, b, s);
+  c.fillStyle = OSCURO[col]; c.fillRect(x, y + s - b, s, b); c.fillRect(x + s - b, y, b, s);
+}
+
+function maquetar() {
+  const r = $("#lienzo-wrap").getBoundingClientRect();
+  const W = Math.max(200, r.width), H = Math.max(300, r.height), dpr = Math.min(window.devicePixelRatio || 1, 3);
+  lienzo.width = Math.round(W * dpr); lienzo.height = Math.round(H * dpr);
+  cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  if (!partida) return;
+  const { R, C } = partida;
+  const e = Math.max(30, Math.min(56, W / 8, H / 13));
+  const huecosH = e + 16, colsH = e * 1.55 + 4, casaH = e * 1.2;
+  const abajo = huecosH + colsH + casaH + 8;
+  const borde = (s) => Math.max(3, s * .3) + Math.max(24, s * 1.3) + 3;
+  let s = 20;
+  for (let k = 0; k < 4; k++) s = Math.max(6, Math.floor(Math.min((W - 8 - 2 * borde(s)) / C, (H - abajo - 4 - 2 * borde(s)) / R)));
+  const M = borde(s), bw = C * s, bh = R * s;
+  const arriba0 = Math.max(0, (H - bh - 2 * M - abajo) / 2);
+  const bx = Math.round((W - bw) / 2), by = Math.round(arriba0 + M), arriba = by + bh + M;
+  const marco = Math.max(3, s * .3), banda = Math.max(24, s * 1.3), d = marco + banda / 2;
+  const lados = [bh + 2 * d, bw + 2 * d, bh + 2 * d, bw + 2 * d];
+  const largo = lados.reduce((a, b) => a + b, 0);
+  // momento de la vuelta en que el elfo pasa por cada punto
+  const tk = partida.pts.map(([lado, i]) => {
+    if (lado === "izq") return bh + d - (i + .5) * s;
+    if (lado === "arr") return lados[0] + d + (i + .5) * s;
+    if (lado === "der") return lados[0] + lados[1] + d + (i + .5) * s;
+    return lados[0] + lados[1] + lados[2] + d + (bw - (i + .5) * s);
+  });
+  const huecosY = arriba + 4;
+  const hw = Math.min(e * 1.05, (W - 16) / HUECOS - 6);
+  const huecos = Array.from({ length: HUECOS }, (_, i) => ({ x: W / 2 + (i - (HUECOS - 1) / 2) * (hw + 6), y: huecosY + huecosH - 8, w: hw }));
+  const colsTop = huecosY + huecosH, K = partida.columnas.length;
+  const ancho = Math.min(W - 8, K * e * 2.1), colW = ancho / K, colX0 = (W - ancho) / 2;
+  const cols = Array.from({ length: K }, (_, i) => ({ x: colX0 + (i + .5) * colW, y: colsTop + e, w: colW, top: colsTop }));
+  L = { W, H, e, s, bw, bh, bx, by, marco, d, lados, largo, tk, huecos, cols, colsTop, casa: { x: colX0 - 6, y: colsTop + colsH, w: ancho + 12, h: casaH }, v: largo / 7, banda, hb: Math.max(30, s * 1.8) };
+}
+
+function posicionCinta(t) {
+  const { bx, by, bw, bh, d, lados } = L;
+  const izq = bx - d, der = bx + bw + d, arr = by - d, aba = by + bh + d;
+  if (t < lados[0]) return [izq, aba - t];
+  t -= lados[0]; if (t < lados[1]) return [izq + t, arr];
+  t -= lados[1]; if (t < lados[2]) return [der, arr + t];
+  t -= lados[2]; return [der - Math.min(t, lados[3]), aba];
+}
+const entrada = () => [L.bx - L.d, L.by + L.bh + L.d];
+
+function dibujarCasa(ahora) {
+  const { x, y, w, h } = L.casa, K = L.cols.length;
+  const techo = h * .36;
+  // tejado rojo con nieve
+  cx.fillStyle = "#b3262b";
+  cx.beginPath(); cx.moveTo(x - 4, y + techo); cx.lineTo(x + w * .04, y); cx.lineTo(x + w * .96, y); cx.lineTo(x + w + 4, y + techo); cx.closePath(); cx.fill();
+  cx.fillStyle = "#ffffff"; cx.fillRect(x + w * .04, y - 3, w * .92, 5);
+  // letrero
+  const fs = Math.max(10, Math.min(techo * .5, w / 26));
+  cx.font = "700 " + fs + "px 'Pixelify Sans', monospace"; cx.textAlign = "center"; cx.textBaseline = "middle";
+  cx.fillStyle = "#fff6d8"; cx.fillText("CASA DE PAPÁ NOEL · PUENTE TABLAS", x + w / 2, y + techo * .55);
+  // pared
+  cx.fillStyle = "#eadbbd"; cx.fillRect(x, y + techo, w, h - techo);
+  cx.fillStyle = "#cdb991"; for (let yy = y + techo + 6; yy < y + h; yy += 7) cx.fillRect(x, yy, w, 1);
+  // puertas (una por fila de elfos) y ventanas
+  L.cols.forEach((col) => {
+    const pw = L.e * .62, ph = (h - techo) * .78;
+    cx.fillStyle = "#4a2c1a"; cx.fillRect(col.x - pw / 2, y + h - ph, pw, ph);
+    cx.fillStyle = "#ffcf5a"; cx.fillRect(col.x - pw / 2 + 3, y + h - ph + 3, pw - 6, ph * .32);
+    cx.fillStyle = "#2f9e44"; cx.beginPath(); cx.arc(col.x, y + h - ph * .45, pw * .18, 0, 7); cx.fill();
+  });
+  for (let i = 0; i <= K; i++) {
+    const wx = x + (i === 0 ? L.cols[0].x - x : i === K ? L.cols[K - 1].x - x : (L.cols[i - 1].x + L.cols[i].x) / 2 - x) + (i === 0 ? -L.e * .75 : i === K ? L.e * .75 : 0);
+    if (i !== 0 && i !== K && L.cols[i].x - L.cols[i - 1].x < L.e * 1.4) continue;
+    const vw = L.e * .3, vh = (h - techo) * .32;
+    if (wx - vw / 2 < x + 2 || wx + vw / 2 > x + w - 2) continue;
+    cx.fillStyle = "#ffcf5a"; cx.fillRect(wx - vw / 2, y + techo + (h - techo) * .22, vw, vh);
+  }
+  // luces del alero que parpadean
+  const colores = ["#e2332f", "#f7c531", "#2f9e44", "#2d6cdf", "#ffffff"];
+  const paso = 13, fase = Math.floor(ahora / 450);
+  for (let i = 0, lx = x + 8; lx < x + w - 4; i++, lx += paso) {
+    cx.fillStyle = colores[(i + fase) % colores.length];
+    cx.globalAlpha = (i + fase) % 2 ? 1 : .55;
+    cx.beginPath(); cx.arc(lx, y + techo + 2, 2.6, 0, 7); cx.fill();
+  }
+  cx.globalAlpha = 1;
+}
+
+function dibujar(ahora) {
+  const c = cx, { W, H, s, bx, by, bw, bh, marco, d } = L;
+  c.clearRect(0, 0, W, H);
+  // cinta discreta alrededor del marco: banda oscura y puntitos que avanzan en el sentido de la vuelta
+  const ext = marco + L.banda;
+  c.save();
+  c.beginPath(); c.rect(bx - ext, by - ext, bw + 2 * ext, bh + 2 * ext); c.rect(bx - marco, by - marco, bw + 2 * marco, bh + 2 * marco);
+  c.fillStyle = "rgba(255,255,255,.06)"; c.fill("evenodd");
+  c.strokeStyle = "rgba(247,197,49,.22)"; c.lineWidth = 1; c.strokeRect(bx - ext + .5, by - ext + .5, bw + 2 * ext - 1, bh + 2 * ext - 1);
+  c.beginPath();
+  c.moveTo(bx - d, by + bh + d); c.lineTo(bx - d, by - d); c.lineTo(bx + bw + d, by - d); c.lineTo(bx + bw + d, by + bh + d); c.closePath();
+  c.setLineDash([3, 11]); c.lineDashOffset = -((ahora / 1000) * L.v * .5) % 14; c.lineCap = "round";
+  c.strokeStyle = "rgba(255,255,255,.22)"; c.lineWidth = 3; c.stroke();
+  c.restore();
+  // marco dorado
+  c.fillStyle = "#b9822b"; c.fillRect(bx - marco, by - marco, bw + 2 * marco, bh + 2 * marco);
+  c.fillStyle = "#f2c766"; c.fillRect(bx - marco, by - marco, bw + 2 * marco, Math.max(1, marco * .35));
+  c.fillStyle = "#d6dde8"; c.fillRect(bx, by, bw, bh);
+  // cubitos
+  const g = partida.g;
+  c.fillStyle = "rgba(43,33,64,.06)";
+  for (let i = 0; i < partida.R; i++) for (let j = 0; j < partida.C; j++) if (!g[i][j] && (i + j) % 2) c.fillRect(bx + j * s, by + i * s, s, s);
+  for (let i = 0; i < partida.R; i++) for (let j = 0; j < partida.C; j++) if (g[i][j]) dibujarCubito(c, bx + j * s, by + i * s, s, g[i][j]);
+  // cubitos volando hacia el saco del elfo
+  partida.vuelos.forEach((v) => {
+    const k = Math.min(1, v.t / .28), [ex, ey] = v.elfo.xy;
+    const x = v.x + (ex - v.x) * k, y = v.y + (ey - v.y) * k, z = s * (1 - .5 * k);
+    dibujarCubito(c, x - z / 2, y - z / 2, z, v.color);
+  });
+  // huecos de espera
+  c.font = "600 " + Math.max(10, L.e * .24) + "px Fredoka, Arial, sans-serif"; c.textAlign = "center"; c.textBaseline = "alphabetic";
+  L.huecos.forEach((hq, i) => {
+    const libre = !partida.huecos[i];
+    c.fillStyle = libre ? "rgba(255,255,255,.07)" : "rgba(247,197,49,.16)";
+    c.strokeStyle = libre ? "rgba(247,197,49,.35)" : "rgba(247,197,49,.8)"; c.lineWidth = 2;
+    c.beginPath(); c.roundRect(hq.x - hq.w / 2, hq.y - L.e - 2, hq.w, L.e + 8, 10); c.fill(); c.stroke();
+  });
+  const libres = partida.huecos.filter((h) => !h).length;
+  c.fillStyle = libres <= 1 ? "#ff8a80" : "rgba(246,241,231,.7)";
+  c.fillText("Huecos libres: " + libres, W / 2, L.huecos[0].y - L.e - 6);
+  // casa y filas de elfos
+  dibujarCasa(ahora);
+  L.cols.forEach((col, i) => {
+    const fila = partida.columnas[i];
+    if (fila[0]) dibujarElfo(c, col.x, col.y, L.e, fila[0].color, fila[0].n);
+    // los siguientes de la fila, en pequeño, saliendo de la casa
+    const mini = fila.slice(1, 4), paso = L.e * .4;
+    mini.forEach((el, k) => dibujarElfo(c, col.x + (k - (mini.length - 1) / 2) * paso, col.y + L.e * .5, L.e * .42, el.color, null, { alfa: .9 }));
+    if (fila.length > 4) {
+      c.font = "700 " + Math.max(11, L.e * .24) + "px Fredoka, Arial, sans-serif"; c.textAlign = "left"; c.textBaseline = "alphabetic";
+      c.fillStyle = "#f6f1e7"; c.fillText("+" + (fila.length - 4), col.x + paso * 1.6, col.y + L.e * .48);
+    }
+  });
+  // elfos en los huecos, en la cinta y saltando
+  partida.huecos.forEach((el, i) => { if (el && el.estado === "hueco") dibujarElfo(c, L.huecos[i].x, L.huecos[i].y, L.e * .92, el.color, el.n); });
+  const hb = L.hb;
+  for (const el of partida.cinta) {
+    if (el.estado === "cinta") {
+      const [x, y] = posicionCinta(el.t);
+      el.xy = [x, y];
+      const bote = Math.abs(Math.sin(el.t / (s * 1.1))) * hb * .08;
+      dibujarElfo(c, x, y + hb * .45 - bote, hb, el.color, el.n);
+    } else if (el.estado === "salto" || el.estado === "aHueco" || el.estado === "espera") {
+      const [x, y] = el.xy; dibujarElfo(c, x, y, el.estado === "espera" ? hb : el.h, el.color, el.n);
+    } else if (el.estado === "listo") {
+      const k = el.anim / .45, [x, y] = el.xy;
+      dibujarElfo(c, x, y + hb * .45 - k * hb * .8, hb * (1 + k * .3), el.color, null, { alfa: 1 - k });
+    }
+  }
+  partida.chispas.forEach((ch) => {
+    c.globalAlpha = Math.max(0, 1 - ch.t / .6); c.fillStyle = ch.col;
+    c.fillRect(ch.x + ch.vx * ch.t, ch.y + ch.vy * ch.t + 60 * ch.t * ch.t, 3, 3);
+  });
+  c.globalAlpha = 1;
+}
+
+/* =====================================================================
+   BUCLE DEL JUEGO
+   ===================================================================== */
+const facil = (k) => 1 - (1 - k) * (1 - k);
+function lerpXY(a, b, k) { return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]; }
+
+function mandar(el, desde, h) {
+  el.estado = "salto"; el.anim = 0; el.desde = desde; el.xy = desde; el.h = h; el.dur = .3;
+  partida.cinta.push(el); sonidoSalir();
+}
+function tocarColumna(i) {
+  if (!partida || partida.estado !== "jugando") return;
+  const fila = partida.columnas[i]; if (!fila || !fila.length) return;
+  const el = fila.shift();
+  mandar(el, [L.cols[i].x, L.cols[i].y], L.e);
+}
+function tocarHueco(i) {
+  if (!partida || partida.estado !== "jugando") return;
+  const el = partida.huecos[i]; if (!el || el.estado !== "hueco") return;
+  partida.huecos[i] = null;
+  partida.cinta = partida.cinta.filter((x) => x !== el);
+  mandar(el, [L.huecos[i].x, L.huecos[i].y], L.e * .92);
+}
+
+function chispas(x, y, col, n = 10) {
+  for (let i = 0; i < n; i++) partida.chispas.push({ x, y, col, t: 0, vx: (Math.random() - .5) * 160, vy: -40 - Math.random() * 120 });
+}
+
+function paso(dt) {
+  const P = partida, { s, tk, largo } = L;
+  if (P.estado === "jugando") P.reloj += dt;
+  const hb = L.hb, hueco = L.hb * .8;
+  for (const el of [...P.cinta]) {
+    if (el.estado === "salto") {
+      el.anim += dt; const k = facil(Math.min(1, el.anim / el.dur));
+      const [ex, ey] = entrada(); el.xy = lerpXY(el.desde, [ex, ey + hb * .45], k); el.xy[1] -= Math.sin(k * Math.PI) * hb * .8;
+      if (k >= 1) { el.estado = "espera"; el.xy = [ex, ey + hb * .45]; }
+    }
+    if (el.estado === "espera") {
+      const ocupada = P.cinta.some((o) => o.estado === "cinta" && o.t < hueco);
+      const primero = P.cinta.find((o) => o.estado === "espera") === el;
+      if (!ocupada && primero) { el.estado = "cinta"; el.t = 0; el.k = 0; }
+    } else if (el.estado === "cinta") {
+      el.t += L.v * dt;
+      while (el.k < tk.length && tk[el.k] <= el.t) {
+        const [lado, i] = P.pts[el.k]; el.k++;
+        if (el.n <= 0) break;
+        const cel = aLaVista(P.g, lado, i);
+        if (cel && P.g[cel[0]][cel[1]] === el.color) {
+          P.g[cel[0]][cel[1]] = null; el.n--;
+          P.vuelos.push({ x: L.bx + (cel[1] + .5) * s, y: L.by + (cel[0] + .5) * s, color: el.color, elfo: el, t: 0 });
+          sonidoTomar();
+        }
+      }
+      el.xy = posicionCinta(Math.min(el.t, largo));
+      if (el.n <= 0) {
+        el.estado = "listo"; el.anim = 0; sonidoListo();
+        chispas(el.xy[0], el.xy[1], PALETA[el.color].c, 12);
+      } else if (el.t >= largo) {
+        const i = P.huecos.findIndex((h) => !h);
+        if (i < 0) { atasco(); return; }
+        P.huecos[i] = el; el.estado = "aHueco"; el.anim = 0; el.desde = [el.xy[0], el.xy[1] + hb * .45]; el.h = hb; el.hueco = i; sonidoHueco();
+      }
+    } else if (el.estado === "aHueco") {
+      el.anim += dt; const k = facil(Math.min(1, el.anim / .35));
+      const dest = [L.huecos[el.hueco].x, L.huecos[el.hueco].y];
+      el.xy = lerpXY(el.desde, dest, k); el.xy[1] -= Math.sin(k * Math.PI) * hb * .6; el.h = hb + (L.e * .92 - hb) * k;
+      if (k >= 1) { el.estado = "hueco"; P.cinta = P.cinta.filter((x) => x !== el); }
+    } else if (el.estado === "listo") {
+      el.anim += dt;
+      if (el.anim >= .45) P.cinta = P.cinta.filter((x) => x !== el);
+    }
+  }
+  P.vuelos.forEach((v) => (v.t += dt)); P.vuelos = P.vuelos.filter((v) => v.t < .28);
+  P.chispas.forEach((c) => (c.t += dt)); P.chispas = P.chispas.filter((c) => c.t < .6);
+  if (P.estado === "jugando" && !quedan(P.g)) { P.estado = "ganado"; P.ganadoEn = 0; }
+  if (P.estado === "ganado") {
+    P.ganadoEn += dt;
+    if (P.ganadoEn > .25 && !P.fiesta) { P.fiesta = true; sonidoGanar(); for (let k = 0; k < 6; k++) chispas(L.bx + Math.random() * L.bw, L.by + Math.random() * L.bh, Object.values(PALETA)[k].c, 10); }
+    if (P.ganadoEn > 1.1) { P.estado = "cartela"; nivelSuperado(); }
+  }
+}
+
+function bucle(ahora) {
+  requestAnimationFrame(bucle);
+  if (state.fase !== "juego" || !partida || !L) { ultimo = ahora; return; }
+  let dt = Math.min(.05, (ahora - ultimo) / 1000 || 0); ultimo = ahora;
+  dt *= velocidad;
+  const pasos = Math.ceil(dt / .02);
+  for (let i = 0; i < pasos && partida.estado !== "atasco"; i++) paso(dt / pasos);
+  if (partida.estado === "jugando") {
+    $("#hud-tiempo").textContent = mmss(state.ms + partida.reloj * 1000);
+    if (ahora - ultimoGuardado > 2000) { ultimoGuardado = ahora; guardarReloj(); }
+  }
+  dibujar(ahora);
+}
+requestAnimationFrame(bucle);
+
+// el tiempo jugado se acumula aunque se recargue la página
+function guardarReloj() {
+  try { localStorage.setItem(CLAVE + "-reloj", String(Math.round(partida.reloj * 1000))); } catch (e) {}
+}
+function relojPendiente() {
+  try { const v = parseInt(localStorage.getItem(CLAVE + "-reloj") || "0", 10); localStorage.removeItem(CLAVE + "-reloj"); return isNaN(v) ? 0 : v; } catch (e) { return 0; }
+}
+function sumarReloj() {
+  state.ms += Math.round(partida.reloj * 1000); partida.reloj = 0;
+  try { localStorage.removeItem(CLAVE + "-reloj"); } catch (e) {}
+}
+
+/* =====================================================================
+   FASES
+   ===================================================================== */
+function mostrar(fase) {
+  state.fase = fase;
+  ["inicio", "juego", "fin"].forEach((f) => { $("#" + f).hidden = f !== fase; });
+}
+let avisoTimer = null;
+function aviso(txt, ms = 2600) {
+  const a = $("#aviso"); a.textContent = txt; a.classList.remove("fuera");
+  clearTimeout(avisoTimer); avisoTimer = setTimeout(() => a.classList.add("fuera"), ms);
+}
+
+function jugar() {
+  if (state.fin) { state.nivel = 0; state.ms = 0; state.fin = false; }
+  state.ms += relojPendiente();
+  if (state.nivel === 0 && state.ms === 0) medir("juego_empezar");
+  guardar();
+  mostrar("juego");
+  requestAnimationFrame(() => { maquetar(); empezarNivel(); });
+}
+
+function nivelSuperado() {
+  sumarReloj();
+  medir("nivel_superado", { nivel: state.nivel + 1 });
+  const nv = NIVELES[state.nivel];
+  state.nivel++;
+  if (state.nivel >= NIVELES.length) { terminar(); return; }
+  valePendiente = false;
+  if (state.nivel === DIBUJOS_PREMIO && !state.premio) {
+    state.premio = true; state.msVale = state.ms; valePendiente = true;
+    if (!state.num) state.num = "PT-" + (100 + Math.floor(Math.random() * 900));
+    state.colorElfo = azarDe(["r", "g", "b", "p", "n"]);
+    medir("premio_conseguido", { segundos: Math.round(state.ms / 1000) });
+  }
+  guardar();
+  pintarMiniatura($("#cartela-dibujo"), nv.arte);
+  $("#cartela-titulo").textContent = nv.titulo;
+  $("#cartela-texto").textContent = nv.texto;
+  $("#cartela-dato").textContent = nv.dato;
+  $("#btn-siguiente").textContent = valePendiente ? "🎁 ¡Ver mi premio!" : "Siguiente dibujo (" + (state.nivel + 1) + "/" + NIVELES.length + ")";
+  $("#cartela").hidden = false; $("#btn-siguiente").focus();
+}
+let valePendiente = false, valeDesdeJuego = false;
+$("#btn-siguiente").addEventListener("click", () => {
+  $("#cartela").hidden = true;
+  if (valePendiente) { valePendiente = false; abrirVale(true); } else empezarNivel();
+});
+function abrirVale(desdeJuego) {
+  valeDesdeJuego = desdeJuego;
+  $("#v-num").textContent = state.num; $("#v-tiempo").textContent = mmss(state.msVale);
+  const ce = $("#vale-elfo"), c = ce.getContext("2d");
+  ce.width = 130; ce.height = 160; c.clearRect(0, 0, 130, 160);
+  dibujarElfo(c, 65, 146, 120, state.colorElfo, null);
+  $("#vale-figura").hidden = true;
+  $("#btn-vale-seguir").textContent = desdeJuego ? "Seguir jugando (" + (state.nivel + 1) + "/" + NIVELES.length + ")" : "Cerrar";
+  $("#vale").hidden = false; $("#btn-guardar-vale").focus();
+}
+$("#btn-vale-seguir").addEventListener("click", () => { $("#vale").hidden = true; if (valeDesdeJuego) empezarNivel(); });
+$("#btn-ver-vale").addEventListener("click", () => abrirVale(false));
+$("#btn-guardar-vale").addEventListener("click", async () => {
+  const b = $("#btn-guardar-vale"); b.disabled = true; b.textContent = "Preparando tu vale…";
+  let blob = null;
+  try { blob = await imagenCarne(true); } catch (e) {}
+  b.disabled = false; b.textContent = "Guardar mi vale";
+  if (!blob) { b.textContent = "No se ha podido crear la imagen"; return; }
+  const img = $("#vale-img");
+  if (img.dataset.url) URL.revokeObjectURL(img.dataset.url);
+  img.dataset.url = URL.createObjectURL(blob); img.src = img.dataset.url;
+  $("#vale-figura").hidden = false;
+  medir("guardar_vale");
+  const archivo = new File([blob], "vale-premio-elfos-puente-tablas.png", { type: "image/png" });
+  try {
+    if (navigator.canShare && navigator.canShare({ files: [archivo] })) { await navigator.share({ files: [archivo], title: "Los elfos del Puente" }); medir("compartir_vale"); }
+  } catch (e) {}
+  $("#vale-figura").scrollIntoView({ behavior: "smooth", block: "center" });
+});
+
+function atasco() {
+  partida.estado = "atasco"; sonidoAtasco();
+  medir("atasco", { nivel: state.nivel + 1 });
+  $("#atasco").hidden = false; $("#btn-reintentar").focus();
+}
+$("#btn-reintentar").addEventListener("click", () => { $("#atasco").hidden = true; sumarReloj(); guardar(); empezarNivel(); });
+$("#btn-reiniciar").addEventListener("click", () => { if (partida && partida.estado === "jugando") { sumarReloj(); guardar(); empezarNivel(); } });
+$("#btn-ayuda").addEventListener("click", () => { if (partida && partida.estado === "jugando") partida.estado = "pausa"; $("#ayuda").hidden = false; $("#btn-cerrar-ayuda").focus(); });
+$("#btn-cerrar-ayuda").addEventListener("click", () => { $("#ayuda").hidden = true; if (partida && partida.estado === "pausa") partida.estado = "jugando"; });
+
+function terminar() {
+  state.fin = true;
+  state.nombre = azarDe(NOMBRES); state.oficio = azarDe(OFICIOS);
+  if (!state.num) state.num = "PT-" + (100 + Math.floor(Math.random() * 900));
+  if (!state.premio) { state.premio = true; state.msVale = state.ms; }
+  guardar();
+  medir("juego_terminado", { segundos: Math.round(state.ms / 1000) });
+  pintarFin(); mostrar("fin"); $("#fin").scrollTop = 0;
+}
+
+function pintarFin() {
+  const t = mmss(state.ms);
+  $("#fin-resumen").textContent = "Has completado los 7 dibujos en " + t + ".";
+  $("#c-num").textContent = state.num; $("#c-nombre").textContent = state.nombre;
+  $("#c-oficio").textContent = state.oficio; $("#c-tiempo").textContent = t;
+  $("#edit-nombre").value = state.nombre; $("#edit-oficio").value = state.oficio; $("#edit-aviso").textContent = "";
+  const ce = $("#carne-elfo"), c = ce.getContext("2d");
+  ce.width = 130; ce.height = 160; c.clearRect(0, 0, 130, 160);
+  dibujarElfo(c, 65, 146, 120, state.colorElfo, null);
+  $("#programa").innerHTML = PROGRAMA.map(([h, t]) => "<li><b>" + h + "</b>" + t + "</li>").join("") +
+    '<li><b>Dónde</b><a id="btn-mapa" class="enlace-mapa" href="' + MAPA + '" target="_blank" rel="noopener">Campo de Fútbol de Puente Tablas 📍</a></li>';
+  $("#btn-mapa").addEventListener("click", () => medir("abrir_mapa", { lugar: "juego_navidad" }));
+  pintarMensaje();
+}
+
+function pintarMensaje() {
+  const msg = "🎄 ¡He completado los 7 dibujos de «Los elfos del Puente» en " + mmss(state.ms) + "! Ya soy elfo oficial de Papá Noel: «" + state.nombre + "». ¿Me superas?\n" +
+    "✨ Navidad en Puente Tablas (Jaén) · Domingo 20 de diciembre · Campo de Fútbol · Zambombada, Papá Noel y espectáculo de luces\n" +
+    "🎁 Los peques que pasen el dibujo 4 se llevan un detalle en la Casa de Papá Noel" +
+    (URL_JUEGO ? "\nJuega aquí: " + URL_JUEGO : "");
+  $("#texto-compartir").value = msg;
+  $("#btn-whatsapp").href = "https://wa.me/?text=" + encodeURIComponent(msg);
+}
+
+/* ---------- Editar nombre y oficio ---------- */
+const PROHIBIDAS = ["puta", "puto", "putas", "putos", "mierda", "gilipollas", "gilipolla", "cabron", "cabrona", "cabrones", "cono", "joder", "polla", "pollas",
+  "maricon", "maricones", "marica", "zorra", "zorras", "imbecil", "subnormal", "idiota", "mamon", "follar", "culo", "pene", "nazi", "retrasado",
+  "capullo", "cojones", "cojon", "hostia", "hostias", "guarra", "guarro", "tonto", "tonta", "estupido", "estupida", "mongolo", "puton", "ostia"];
+function apropiado(t) {
+  const palabras = t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().split(/[^a-zñ0-9]+/);
+  return !palabras.some((p) => PROHIBIDAS.includes(p));
+}
+function refrescarCarne() {
+  $("#c-nombre").textContent = state.nombre; $("#c-oficio").textContent = state.oficio;
+  $("#carne-figura").hidden = true; guardar(); pintarMensaje();
+}
+function editar(campo, input) {
+  const v = input.value.replace(/\s+/g, " ").trim();
+  if (!v) return;
+  if (!apropiado(v)) { $("#edit-aviso").textContent = "Prueba con otra palabra 😉"; return; }
+  $("#edit-aviso").textContent = "";
+  state[campo] = v; refrescarCarne();
+}
+$("#edit-nombre").addEventListener("input", (e) => editar("nombre", e.target));
+$("#edit-oficio").addEventListener("input", (e) => editar("oficio", e.target));
+$("#editar").addEventListener("toggle", () => { if ($("#editar").open) medir("editar_ficha"); });
+$("#btn-azar").addEventListener("click", () => {
+  state.nombre = azarDe(NOMBRES); state.oficio = azarDe(OFICIOS);
+  $("#edit-nombre").value = state.nombre; $("#edit-oficio").value = state.oficio; $("#edit-aviso").textContent = "";
+  refrescarCarne();
+});
+
+/* ---------- Miniaturas de los dibujos ---------- */
+function pintarMiniatura(cv, arte, tam = 8) {
+  const R = arte.length, C = arte[0].length;
+  cv.width = C * tam; cv.height = R * tam;
+  const c = cv.getContext("2d");
+  arte.forEach((f, i) => [...f].forEach((ch, j) => { if (ch !== ".") dibujarCubito(c, j * tam, i * tam, tam, ch); }));
+}
+function pintarPortada() {
+  const cv = $("#portada"), c = cv.getContext("2d");
+  cv.width = 340; cv.height = 148;
+  ["r", "g", "y", "b", "p"].forEach((col, i) => dibujarElfo(c, 38 + i * 66, 142 - (i % 2) * 6, 80, col, [10, 12, 8, 15, 20][i]));
+}
+
+/* ---------- Carné como imagen (formato story, 1080×1920) ---------- */
+async function imagenCarne(vale = false) {
+  try { await Promise.all([document.fonts.load('700 120px "Pixelify Sans"'), document.fonts.load('600 54px "Fredoka"')]); } catch (e) {}
+  const W = 1080, H = 1920, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const x = cv.getContext("2d");
+  const PIX = '"Pixelify Sans", monospace', TXT = 'Fredoka, Arial, sans-serif';
+  const centrado = (txt, y, fuente, color, max = W - 160) => {
+    x.font = fuente; x.fillStyle = color; x.textAlign = "center"; x.textBaseline = "alphabetic";
+    let f = fuente; while (x.measureText(txt).width > max) { const n = parseFloat(f.match(/(\d+)px/)[1]) - 4; f = f.replace(/\d+px/, n + "px"); x.font = f; }
+    x.fillText(txt, W / 2, y);
+  };
+  const fondo = x.createLinearGradient(0, 0, 0, H); fondo.addColorStop(0, "#0b1530"); fondo.addColorStop(1, "#1a2f58");
+  x.fillStyle = fondo; x.fillRect(0, 0, W, H);
+  const az = rng(7);
+  x.fillStyle = "rgba(255,255,255,.5)"; for (let i = 0; i < 90; i++) x.fillRect(az() * W, az() * H, 4 + az() * 4, 4 + az() * 4);
+  x.strokeStyle = "#f7c531"; x.lineWidth = 6; x.strokeRect(40, 40, W - 80, H - 80);
+  centrado("Navidad en Puente Tablas", 170, '700 52px ' + PIX, "#f7c531");
+  x.save(); x.fillStyle = "#e2332f"; centrado("Los elfos del Puente", 306, '700 112px ' + PIX, "#e2332f"); x.restore();
+  centrado("Los elfos del Puente", 300, '700 112px ' + PIX, "#f6f1e7");
+  centrado(vale ? "¡Premio conseguido!" : "¡Ya soy elfo oficial!", 420, '600 70px ' + TXT, "#f6f1e7");
+  // carné
+  x.save(); x.translate(W / 2, 860); x.rotate(-0.02);
+  const fw = 880, fh = 700;
+  x.shadowColor = "rgba(0,0,0,.5)"; x.shadowBlur = 40; x.shadowOffsetY = 16;
+  x.fillStyle = "#fbf3df"; x.beginPath(); x.roundRect(-fw / 2, -fh / 2, fw, fh, 30); x.fill();
+  x.shadowColor = "transparent";
+  x.save(); x.beginPath(); x.roundRect(-fw / 2, -fh / 2, fw, fh, 30); x.clip();
+  x.fillStyle = "#e2332f"; x.fillRect(-fw / 2, -fh / 2, fw, 110); x.restore();
+  x.fillStyle = "#f6f1e7"; x.textAlign = "left"; x.font = '700 44px ' + PIX; x.fillText(vale ? "Taller de Papá Noel · Vale de premio" : "Taller de Papá Noel · Carné de elfo", -fw / 2 + 44, -fh / 2 + 72);
+  x.fillStyle = "#e7f1fb"; x.fillRect(-fw / 2 + 44, -fh / 2 + 160, 230, 300);
+  x.strokeStyle = "#2b2140"; x.lineWidth = 5; x.strokeRect(-fw / 2 + 44, -fh / 2 + 160, 230, 300);
+  dibujarElfo(x, -fw / 2 + 159, -fh / 2 + 440, 250, state.colorElfo, null);
+  const filas = vale ? [["Elfo nº", state.num], ["Rango", "Elfo aprendiz"], ["Dibujos", DIBUJOS_PREMIO + " de " + NIVELES.length], ["Tiempo", mmss(state.msVale)], ["Taller", "Puente Tablas"]]
+    : [["Elfo nº", state.num], ["Nombre", state.nombre], ["Oficio", state.oficio], ["Tiempo", mmss(state.ms)], ["Taller", "Puente Tablas"]];
+  filas.forEach(([k, v], i) => {
+    const y = -fh / 2 + 200 + i * 78, x0 = -fw / 2 + 310;
+    x.fillStyle = "#5a4b70"; x.font = '500 32px ' + PIX; x.fillText(k, x0, y);
+    let tam = 46; x.font = '700 46px ' + TXT; x.fillStyle = "#2b2140";
+    while (x.measureText(v).width > fw - 500 && tam > 26) { tam -= 2; x.font = '700 ' + tam + 'px ' + TXT; }
+    x.fillText(v, x0 + 150, y);
+  });
+  x.save(); x.translate(fw / 2 - 160, fh / 2 - 62); x.rotate(-0.12);
+  const tinta = vale ? "#e2332f" : "#2f9e44";
+  x.strokeStyle = tinta; x.lineWidth = 8; x.strokeRect(-120, -50, 240, 90);
+  x.fillStyle = tinta; x.textAlign = "center"; x.font = '700 60px ' + PIX; x.fillText(vale ? "PREMIO" : "OFICIAL", 0, 18);
+  x.restore(); x.restore();
+  // los dibujos completados, en pequeño
+  const hechos = vale ? NIVELES.slice(0, DIBUJOS_PREMIO) : NIVELES;
+  const tam = vale ? 6 : 5, y7 = vale ? 1240 : 1262; let total = 0;
+  hechos.forEach((nv) => (total += nv.arte[0].length * tam + 26));
+  let xx = (W - total + 26) / 2;
+  hechos.forEach((nv) => {
+    const R = nv.arte.length, C = nv.arte[0].length, top = y7 + ((vale ? 24 : 26) - R) * tam / 2;
+    nv.arte.forEach((f, i) => [...f].forEach((ch, j) => { if (ch !== ".") dibujarCubito(x, xx + j * tam, top + i * tam, tam, ch); }));
+    xx += C * tam + 26;
+  });
+  centrado(vale ? DIBUJOS_PREMIO + " dibujos completados en " + mmss(state.msVale) : "7 dibujos completados en " + mmss(state.ms), 1432, '600 46px ' + TXT, "#f6f1e7");
+  // premio
+  x.setLineDash([16, 12]); x.strokeStyle = "#f7c531"; x.lineWidth = 4;
+  x.strokeRect(110, 1480, W - 220, 210); x.setLineDash([]);
+  centrado("¡Premio para peques!", 1555, '700 54px ' + PIX, "#f7c531");
+  centrado("Enséñalo en la Casa de Papá Noel el día 20", 1620, '600 40px ' + TXT, "#f6f1e7", W - 280);
+  centrado("y llévate un detalle navideño", 1668, '600 40px ' + TXT, "#f6f1e7", W - 280);
+  centrado(DIRECCION_CORTA, 1775, '600 48px ' + TXT, "#f6f1e7");
+  centrado("Domingo 20 de diciembre · Campo de Fútbol de Puente Tablas", 1832, '600 34px ' + TXT, "#b7c2d8");
+  return new Promise((ok) => cv.toBlob(ok, "image/png"));
+}
+
+/* ---------- Imagen para compartir el enlace (1200×630): se genera llamando a elfos.imagenEnlace() y se guarda en publicar/navidad/img/compartir.jpg ---------- */
+async function imagenEnlace() {
+  try { await Promise.all([document.fonts.load('700 120px "Pixelify Sans"'), document.fonts.load('600 54px "Fredoka"')]); } catch (e) {}
+  const W = 1200, H = 630, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const x = cv.getContext("2d");
+  const fondo = x.createLinearGradient(0, 0, 0, H); fondo.addColorStop(0, "#0b1530"); fondo.addColorStop(1, "#1a2f58");
+  x.fillStyle = fondo; x.fillRect(0, 0, W, H);
+  const az = rng(3); x.fillStyle = "rgba(255,255,255,.5)"; for (let i = 0; i < 50; i++) x.fillRect(az() * W, az() * H, 3 + az() * 3, 3 + az() * 3);
+  const arte = NIVELES[4].arte, tam = 18, R = arte.length, C = arte[0].length, x0 = 70, y0 = (H - R * tam) / 2 - 20;
+  x.fillStyle = "#b9822b"; x.fillRect(x0 - 12, y0 - 12, C * tam + 24, R * tam + 24);
+  x.fillStyle = "#d6dde8"; x.fillRect(x0, y0, C * tam, R * tam);
+  arte.forEach((f, i) => [...f].forEach((ch, j) => { if (ch !== ".") dibujarCubito(x, x0 + j * tam, y0 + i * tam, tam, ch); }));
+  ["r", "g", "y", "b"].forEach((col, i) => dibujarElfo(x, x0 + 30 + i * 92, H - 22, 96, col, [10, 12, 15, 20][i]));
+  x.textAlign = "left"; x.textBaseline = "alphabetic";
+  x.fillStyle = "#f7c531"; x.font = '700 40px "Pixelify Sans", monospace'; x.fillText("Navidad en Puente Tablas", 520, 170);
+  x.font = '700 96px "Pixelify Sans", monospace';
+  x.fillStyle = "#e2332f"; x.fillText("Los elfos", 524, 294); x.fillText("del Puente", 524, 394);
+  x.fillStyle = "#f6f1e7"; x.fillText("Los elfos", 520, 290); x.fillText("del Puente", 520, 390);
+  x.font = '600 36px Fredoka, Arial, sans-serif'; x.fillText("Juega, pasa el dibujo 4", 520, 470);
+  x.fillText("y gana un premio el 20 de diciembre", 520, 516);
+  return cv.toDataURL("image/jpeg", .9);
+}
+
+$("#btn-carne").addEventListener("click", async () => {
+  const b = $("#btn-carne"); b.disabled = true; b.textContent = "Preparando tu carné…";
+  let blob = null;
+  try { blob = await imagenCarne(); } catch (e) {}
+  b.disabled = false; b.textContent = "Guardar mi carné";
+  if (!blob) { b.textContent = "No se ha podido crear la imagen"; return; }
+  const img = $("#carne-img");
+  if (img.dataset.url) URL.revokeObjectURL(img.dataset.url);
+  img.dataset.url = URL.createObjectURL(blob); img.src = img.dataset.url;
+  $("#carne-figura").hidden = false;
+  medir("guardar_ficha");
+  const archivo = new File([blob], "carne-elfo-puente-tablas.png", { type: "image/png" });
+  try {
+    if (navigator.canShare && navigator.canShare({ files: [archivo] })) {
+      await navigator.share({ files: [archivo], title: "Los elfos del Puente", text: $("#texto-compartir").value });
+      medir("compartir_ficha");
+    }
+  } catch (e) { /* cancelado o no permitido: la imagen queda en pantalla */ }
+  $("#carne-figura").scrollIntoView({ behavior: "smooth", block: "center" });
+});
+
+/* ---------- Toques en el tablero ---------- */
+lienzo.addEventListener("pointerdown", (ev) => {
+  if (!partida || !L) return;
+  audio();
+  const r = lienzo.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top;
+  for (let i = 0; i < HUECOS; i++) {
+    const h = L.huecos[i];
+    if (Math.abs(x - h.x) <= h.w / 2 + 3 && y >= h.y - L.e - 6 && y <= h.y + 10) { tocarHueco(i); return; }
+  }
+  for (let i = 0; i < L.cols.length; i++) {
+    const c = L.cols[i];
+    if (Math.abs(x - c.x) <= c.w / 2 && y >= c.top - 4 && y <= L.casa.y + L.casa.h) { tocarColumna(i); return; }
+  }
+});
+window.addEventListener("keydown", (ev) => {
+  if (state.fase !== "juego" || !partida) return;
+  const n = parseInt(ev.key, 10);
+  if (n >= 1 && n <= L.cols.length) tocarColumna(n - 1);
+});
+window.addEventListener("resize", () => { if (state.fase === "juego") maquetar(); });
+
+/* ---------- Botones ---------- */
+$("#btn-empezar").addEventListener("click", () => { audio(); jugar(); });
+$("#btn-de-nuevo").addEventListener("click", () => { state.nivel = 0; state.ms = 0; state.fin = false; relojPendiente(); guardar(); audio(); jugar(); });
+$("#btn-otra").addEventListener("click", () => { $("#carne-figura").hidden = true; $("#editar").open = false; state.nivel = 0; state.ms = 0; state.fin = false; guardar(); jugar(); });
+$("#btn-whatsapp").addEventListener("click", () => medir("compartir_whatsapp", { lugar: "juego_navidad" }));
+$("#btn-copiar").addEventListener("click", () => {
+  medir("copiar_mensaje");
+  const ta = $("#texto-compartir"), b = $("#btn-copiar");
+  const ok = () => { b.textContent = "Mensaje copiado"; setTimeout(() => (b.textContent = "Copiar mensaje"), 2500); };
+  const fallo = () => { ta.focus(); ta.select(); b.textContent = "Mantén pulsado para copiar"; };
+  try { navigator.clipboard.writeText(ta.value).then(ok, fallo); } catch (e) { fallo(); }
+});
+$("#btn-sonido").addEventListener("click", () => { state.sonido = !state.sonido; guardar(); pintarSonido(); });
+function pintarSonido() { const b = $("#btn-sonido"); b.setAttribute("aria-pressed", String(state.sonido)); b.textContent = state.sonido ? "🔊" : "🔇"; }
+
+/* ---------- Arranque ---------- */
+pintarPortada(); pintarSonido();
+if (state.fin) { pintarFin(); mostrar("fin"); }
+else {
+  mostrar("inicio");
+  if (state.premio) $("#btn-ver-vale").hidden = false;
+  if (state.nivel > 0) {
+    $("#btn-empezar").textContent = "Seguir por el dibujo " + (state.nivel + 1) + "/" + NIVELES.length;
+    $("#btn-de-nuevo").hidden = false;
+  }
+}
+document.fonts && document.fonts.ready.then(() => { pintarPortada(); });
+// Para las pruebas automáticas
+window.elfos = { get partida() { return partida; }, get state() { return state; }, tocarColumna, tocarHueco, generarElfos, repartir, resolver, antes, vueltaSola, rejilla, puntosVuelta, NIVELES,
+  set velocidad(v) { velocidad = v; }, imagenEnlace };
+</script>
+
+<div id="aviso-cookies" hidden>
+  <p><strong>🍪 ¿Nos ayudas a mejorar?</strong>Usamos cookies de Google Analytics solo para contar las visitas de forma anónima y mejorar la web. <a href="../../halloween/cookies.html">Más información</a></p>
+  <div><button id="cookies-si" type="button">Aceptar</button><button id="cookies-no" type="button">Rechazar</button></div>
+</div>
+<style>
+#aviso-cookies { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: #19110f; color: #efe6da; border-top: 2px solid #e0872f;
+  padding: 22px max(16px, env(safe-area-inset-right, 0px)) calc(22px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+  display: flex; flex-direction: column; gap: 16px; align-items: center; justify-content: center; text-align: center; font-family: Georgia, serif; font-size: 19px; line-height: 1.4; box-shadow: 0 -10px 30px rgba(0,0,0,.6); }
+#aviso-cookies strong { display: block; font-size: 22px; color: #e0872f; margin-bottom: 4px; }
+#aviso-cookies p { margin: 0; max-width: 60ch; }
+#aviso-cookies a { color: #e0872f; }
+#aviso-cookies div { display: flex; gap: 14px; width: min(100%, 420px); }
+#aviso-cookies button { flex: 1; font: inherit; font-size: 20px; font-weight: 700; border-radius: 999px; padding: 14px 18px; cursor: pointer; border: 2px solid #e0872f; background: transparent; color: #efe6da; }
+#aviso-cookies #cookies-si { background: #d4202a; border-color: #d4202a; }
+</style>
+<script>
+(function () {
+  var GA_ID = "G-E4KJ0QNBQF", CLAVE = "h1880-cookies", eleccion = null;
+  try { eleccion = localStorage.getItem(CLAVE); } catch (e) {}
+  function guardar(v) { try { localStorage.setItem(CLAVE, v); } catch (e) {} }
+  function cargar() {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("config", GA_ID);
+    var s = document.createElement("script"); s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+    document.head.appendChild(s);
+  }
+  if (eleccion === "si") { cargar(); return; }
+  if (eleccion === "no") return;
+  var aviso = document.getElementById("aviso-cookies"); aviso.hidden = false;
+  document.getElementById("cookies-si").onclick = function () { guardar("si"); aviso.hidden = true; cargar(); };
+  document.getElementById("cookies-no").onclick = function () { guardar("no"); aviso.hidden = true; };
+})();
+</script>
+
+</body>
+</html>
